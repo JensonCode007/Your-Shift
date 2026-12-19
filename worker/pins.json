@@ -1,0 +1,14 @@
+{
+  "tirionVersion": "0.5.0.983+a793bae22837",
+  "ollamaVersion": "0.17.0",
+  "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "signer": "679F1EE92B19609DE816FDE81DB198F93525EC1A",
+  "assets": {
+    "tirion-x86_64-unknown-linux-musl.tar.gz": [287815231, "1f6485f557e6669a2d766d57c0500490cc8fe2ecbd40a606ba7b7773d5b0529e"],
+    "tirion-x86_64-unknown-linux-musl.tar.gz.asc": [833, "92c44cdb9a37d1bd3c29efd98262e694ea18957f962f163ac26d219c1cddc4fd"],
+    "tirion-release-key.pgp": [5649, "d2b620160090fba4fcf4d65476feecd130cc4eca8aca4e312deb6e6d09770179"],
+    "tirion-release-manifest.json": [1018, "506d02e91c5b6b49a35657ce5b90d2fef96fdda22ad47d7b1b38c8243612039b"],
+    "tirion-release-manifest.json.asc": [833, "b7d1a3e6729e34da07cb4c8c3470156a355865b0a30ab235d56815cfaabaf5fa"],
+    "ollama-linux-amd64.tar.zst": [1783935937, "530fe6a4d035254f6b3dd112e2bb56592552d41881d8a932b4906681fc4c5828"]
+  }
+}

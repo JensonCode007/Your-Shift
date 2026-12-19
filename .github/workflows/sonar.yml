@@ -1,0 +1,100 @@
+name: Reviewed SonarCloud analysis
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        description: Source to send to SonarCloud
+        required: true
+        options: [product, lab]
+permissions:
+  contents: read
+concurrency:
+  group: sonar-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[scan-both]'))
+    uses: ./.github/workflows/ci.yml
+  proof:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      patch: ${{ steps.verify.outputs.patch }}
+      test: ${{ steps.verify.outputs.test }}
+      base: ${{ steps.verify.outputs.base }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.22.2'
+          package-manager-cache: false
+      - id: verify
+        if: inputs.target != 'product'
+        run: |
+          npm ci --ignore-scripts
+          docker pull node@sha256:9f6d5975c7dca860947d3915877f85607946403fc55349f39b4bc3688448bb6e
+          npm run --silent demo:run > "$RUNNER_TEMP/proof.json"
+          jq -er 'select(.decision.verdict == "LOCAL_PROOF_VERIFIED") | .summary |
+            "patch=\(.patchHash)\ntest=\(.testHash)\nbase=\(.fixedSha)"' "$RUNNER_TEMP/proof.json" >> "$GITHUB_OUTPUT"
+  scan:
+    needs: proof
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(github.event_name == 'push' && '["product","lab"]' || (inputs.target == 'lab' && '["lab"]' || '["product"]')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: sonar
+    env:
+      SCAN_TARGET: ${{ matrix.target }}
+      SONAR_ORGANIZATION: jensoncode007
+      SONAR_PROJECT_KEY: JensonCode007_Your-Shift
+      SONAR_LAB_PROJECT_KEY: ${{ vars.SONAR_LAB_PROJECT_KEY || 'jensoncode007_regression-lab' }}
+      VERIFIED_PATCH: ${{ needs.proof.outputs.patch }}
+      VERIFIED_TEST: ${{ needs.proof.outputs.test }}
+      VERIFIED_BASE: ${{ needs.proof.outputs.base }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.22.2'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - if: matrix.target == 'product'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: coverage
+          path: coverage
+      - id: stage
+        run: node --import tsx src/cli/sonar.ts stage
+      - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          projectBaseDir: ${{ steps.stage.outputs.directory }}
+          args: >-
+            -Dsonar.projectKey=${{ steps.stage.outputs.project }}
+            -Dsonar.organization=${{ steps.stage.outputs.organization }}
+            -Dsonar.scm.revision=${{ steps.stage.outputs.revision }}
+            -Dsonar.sources=${{ matrix.target == 'product' && 'src,worker,scripts' || 'src' }}
+            -Dsonar.tests=tests
+            ${{ matrix.target == 'product' && '-Dsonar.javascript.lcov.reportPaths=coverage/lcov.info' || '' }}
+      - run: npm run sonar:gate
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sonar-${{ matrix.target }}-${{ github.run_attempt }}
+          path: runs/sonar/receipt.json
+          if-no-files-found: error

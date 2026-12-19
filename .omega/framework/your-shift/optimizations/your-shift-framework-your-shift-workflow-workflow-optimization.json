@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/your-shift.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/your-shift.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "your-shift-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "your-shift-framework",
+            "role": "baseline",
+            "workflowId": "your-shift-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/your-shift-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "your-shift-framework-your-shift-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "your-shift-framework",
+        "optimizer": "workflow",
+        "workflowId": "your-shift-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/your-shift-framework-your-shift-workflow-workflow-eval.json"
+  ]
+}

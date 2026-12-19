@@ -1,0 +1,60 @@
+{
+  "artifact": {
+    "schemaVersion": 1,
+    "jobId": "5bd4c0778fe6779585e2f99382f5a382af99456e847ad09fd23983b4b4f6012b",
+    "candidateId": "6d07166e71426967f22dcf3fd48b133a9300363c53fa5ee4765563353aba5934",
+    "repositoryId": "regression-lab",
+    "buggySha": "f21571bb6f9d3ac1dc6dd1122ed7d57f045bafdd",
+    "fixedSha": "842e9e6575079e4063eee3381ca4fb370d8cfd16",
+    "testFile": "tests/regression.test.js",
+    "testContentHash": "b579a250658bb6a9fb4f66baca18f1813637045473ded5c4c387c80dc6fe3a7e",
+    "patchHash": "4f9bf3cf1b4a66704be3dcfd356459dccc625c00af8595d6bf5c88adccddbc96",
+    "generationSource": "isolated-tirion",
+    "generationReceipt": "subagent_895e3a93-af3c-4e1c-aa01-21c9e6a6b722",
+    "createdAt": "2026-12-19T06:59:39.141Z",
+    "evidenceRefs": [
+      "candidate.json",
+      "generation.json",
+      "regression.test.js.txt"
+    ]
+  },
+  "content": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { qualifiesForDiscount } from '../src/discount.js';\n\ntest('exactly threshold qualifies', () => assert.strictEqual(qualifiesForDiscount(1000), true));",
+  "receipt": {
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "endpoint": "http://127.0.0.1:11434/api",
+    "schemaVersion": 1,
+    "stopReason": "end_turn",
+    "exitCode": 0,
+    "modelSteps": 1,
+    "deniedTools": "*",
+    "toolActivity": 0,
+    "approvalBypass": false,
+    "sandboxDegraded": false,
+    "noSubagents": true,
+    "noMemoryAutoSave": true,
+    "maxOutputTokens": 512,
+    "imageId": "sha256:4eeb50c0c9e01f311b73e4a8787d77fcb50c15498afab3230bd64840e4637610",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "version": "0.5.0.983+a793bae22837",
+    "sandboxHash": "6386a8d7c8414bd7ac7f7be0a6fde18720f5954a91d2b8f3916c015d46797d54",
+    "repositoryId": "regression-lab",
+    "buggySha": "f21571bb6f9d3ac1dc6dd1122ed7d57f045bafdd",
+    "fixedSha": "842e9e6575079e4063eee3381ca4fb370d8cfd16",
+    "transport": "isolated-stdio-v1",
+    "promptHash": "4c80df50dcf1b72be5734076ae10549475c6979fcfbbfb798ccf0efa8343c744",
+    "slot": {
+      "purpose": "tirion",
+      "jobId": "5bd4c0778fe6779585e2f99382f5a382af99456e847ad09fd23983b4b4f6012b",
+      "timestamp": "2026-12-19T06:55:54.900Z",
+      "attempt": 5,
+      "remaining": 1,
+      "freeBytes": 7244525568
+    },
+    "jobId": "5bd4c0778fe6779585e2f99382f5a382af99456e847ad09fd23983b4b4f6012b",
+    "candidateId": "6d07166e71426967f22dcf3fd48b133a9300363c53fa5ee4765563353aba5934",
+    "invocationId": "subagent_895e3a93-af3c-4e1c-aa01-21c9e6a6b722",
+    "durationMs": 229262,
+    "testContentHash": "b579a250658bb6a9fb4f66baca18f1813637045473ded5c4c387c80dc6fe3a7e"
+  }
+}

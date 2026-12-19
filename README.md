@@ -1,0 +1,97 @@
+# Your Shift
+
+Three Omega agents for regression testing: Scout assesses a fix, Engineer delegates test generation exclusively to Tirion, and Verifier independently evaluates the evidence. [Architecture and milestones](docs/ARCHITECTURE.md).
+
+**Scope** — Only the disposable Regression Lab is supported. The live proof uses local Qwen via Ollama and an isolated Tirion worker. Recovery reuses one recorded output. The CI workflow makes no new inference requests. The generated Omega starter checks are separate from the three-agent proof. No scheduler or six-hour result is claimed yet.
+
+Tirion was the primary development agent. ChatGPT and Codex assisted with troubleshooting, recovery, testing and CI. The runtime uses Future AGI Omega, Docker, Git and Node.js. See the [Night Shift checklist](docs/NIGHT-SHIFT.md) for evidence and remaining work.
+
+## Local checks
+
+Use Node.js 22.18+ and npm. On a fresh checkout run `npm ci`. On Windows, use `npm.cmd` if PowerShell blocks the npm shim. Start with `.omega/first-run.json` for the generated baseline, then check current readiness:
+
+```sh
+npm run doctor
+npm run --silent doctor -- --json
+npm run typecheck
+npm test
+npm run smoke:omega
+npm run smoke:durability
+npm run smoke:sandbox
+```
+
+- `doctor` checks local prerequisites, including Ollama's loopback model listing, and configuration presence, not inference or remote access. `npm start` runs the same diagnostics. Exit 1 means a failed prerequisite; 2 means blocked or unconfigured; 0 permits warnings. A Docker preflight is not an execution result.
+- `smoke:omega` uses the real SDK and **offline deterministic Echo** with three tool-free role specs. Tests are offline. Neither operation needs a model credential.
+- `smoke:durability` kills a child after Omega persists a harmless counter activity, resumes in a new process, and checks the native replay flag and independent counter. Inspect `runs/rehearsal/<jobId>/omega-journal.jsonl` and `counter.txt`. This is not recovery of a live coding operation.
+- `smoke:sandbox` requires Docker's Linux engine, permission to access it and the pinned official `node:22.22.2-bookworm-slim` image already cached. It never requests an image by tag from the sandbox. If absent, obtain approval before downloading. It runs only a fixed Node probe with network disabled in a disposable copy. Do not bypass Windows local network restrictions.
+- Host Tirion version/help are inspected, never a recursive coding session. Generation requires the pinned Linux worker and a successful preflight. The Node verification image is not a generation worker.
+
+## Regression Lab: local proof rehearsal
+
+Use Git, Node.js 22.18+, and the same cached Linux Docker image as `smoke:sandbox`. No AI, network inside the container, target dependency installation or image download is required.
+
+```sh
+npm run lab:setup
+npm run proof:demo
+npm run proof:negative
+npm run --silent proof:demo -- --json
+npm run test:docker
+```
+
+- `lab:setup` leaves a disposable repository in the OS temporary directory for **read-only inspection**. Each demo independently recreates and removes its own repository. Fixed author/committer dates and per-command Git identity reproduce the history; revision IDs come from Git. Do not execute target tests on the host.
+- The only supported profile is a two-commit, dependency-free ESM project. The inspector accepts full commit IDs, reads objects without using the target configuration or checkout, and checks file modes, paths and contents against the reviewed lab. The only change is `subtotal > 1000` to `subtotal >= 1000`. Existing tests cover 999 and 1001.
+- `proof:demo` requires passing baselines on both revisions, the exact `false !== true` assertion at 1000 on the original, three clean fixed passes and the combined suite. `proof:negative` measures 1200 on both revisions and must reject it. Exit 0 means the **demonstration** met its expected verdict (including that specific rejection); 1 means an unexpected result; 2 means blocked. All three commands accept `--json`; use npm's `--silent` to omit its banner.
+- Every execution uses a fresh Omega DockerSandbox with the inspected local image ID, no network or inherited environment, 1 CPU, 512 MiB memory, a 30-second deadline and a 64 KiB output cap. A controller-owned `node:test` reporter checks isolation, matches structured cases and hashes test bytes inside the container. The controller checks the complete disposable tree and sealed evidence. Console text cannot establish a pass or the predicted failure.
+- `npm test` covers Git, validation, classification and mocked orchestration offline, including a real temporary directory link (junction on Windows). `npm run test:docker` separately exercises the real reporter and adversarial files. It fails rather than silently skipping when Docker is unavailable.
+- Inspect `runs/rehearsal/proof-*/report.md`, `report.json`, `events.jsonl`, the candidate, artifact, exact test bytes (`regression.test.js.txt`) and individual step receipts. These are ignored **rehearsal** files. A local proof is not unattended agent execution, remote SonarQube evidence or permission to merge.
+
+## Opt-in live attempt (separate from the controls)
+
+`npm run proof:live` (or `npm run --silent proof:live -- --json`) checks for a reviewed, locally cached generation image **before Scout**. With no approved worker it exits 2 without contacting Ollama or consuming a slot. Admission also requires verification infrastructure, capacity, two remaining slots and matching local model identity. Only then can it issue a real, budgeted Scout request. It does not retry. Exit 2 means BLOCKED, 1 means REJECTED and 0 requires a genuinely generated local proof. There is no fixture fallback. See the [offline provisioning guide](docs/WORKER-IPC.md); the kit is not an approved image.
+
+- The persistent phase-wide ceiling is **six** requests across `proof:live` and `smoke:local`. Before dispatch the controller checks available memory (at least 3 GiB) and reserves a new exclusive `runs/phase-2b2/request-N.json`. Failures and crashes consume the reservation; never remove these records to retry. Unit tests use private temporary ledgers and offline transports.
+- Scout receives the diff and existing tests, not the predicted assertion. It uses the Omega SDK and native Ollama provider with the installed `qwen3:4b` on IPv4 loopback, no redirects or hosted fallback. The controller checks the answer against the reviewed lab. The saved justification and evidence links are normalized by the controller; they are not a transcript.
+- Engineer is a tool-free Omega role with a deterministic delegate provider, not a second Ollama completion. It passes the validated decision to a controller-owned Tirion operation. A blocked Engineer run ID proves handoff, **not** a Tirion invocation. The controller never runs the host CLI for generation.
+- `src/tirion/runner.ts` pins a single reviewed image, model digest, CLI version and isolation policy. The Linux image contains Node, the official CLI and a loopback adapter, not Ollama or a model copy. Docker `network:none` has no route to the host. The controller validates a single chat over bounded stdio, checks the model digest, reserves before POST and binds the returned CLI text to the actual answer. Audit the image, Docker-only confinement, native wire shape and real receipt before trusting generation. The offline child fixtures are not Linux compatibility evidence.
+- The Linux worker runs Tirion in external mode under Docker with networking disabled. A disposable Ollama profile points to the container’s loopback adapter. The controller limits the local model to 8192 context tokens and 512 output tokens. Live generation with local Qwen passed all seven verification steps in Regression Lab. See [worker verification](docs/WORKER-IPC.md).
+- Only an in-process receipt issued by the isolated runner can authorize a live artifact. The TypeScript parser admits three fixed ESM imports, a single named `test` with a zero-argument arrow and a direct strict equality assertion of the reviewed behavior. The reporter matches the parsed title and locations against real Node events and the assertion stack. No generated code runs on the host. The deterministic controls still require exact bytes.
+- The live Omega epoch journals Scout, Engineer and Verifier identities. After preflight an exclusive `runs/live/operation-<jobId>.json` blocks concurrent or repeated attempts across restarts; reconcile interrupted work manually. Replaying journal data alone never authenticates generated code. The Verifier role uses the same independent proof engine as the controls.
+- Each live attempt writes `runs/live/proof-*/` with a stable logical job and candidate ID, actual UTC events, available role receipts and reports. Failed attempts never substitute missing evidence. Only validated source is retained as inert text. SonarQube remains pending and review is required.
+
+## Local Scout inference (explicit opt-in)
+
+`npm run smoke:local` makes **one real Omega Scout request** against an already installed Ollama model. It uses the native `createOllamaChatProvider` in Omega 1.5.0. Only `http://127.0.0.1:11434` is used, regardless of `OLLAMA_HOST`, and no API key is passed. Keep the server bound to loopback. The probe checks `/api/tags` for a local GGUF model, rejects cloud tags, disables redirects and makes at most one `/api/chat` POST. It cannot pull models or fall back to Echo or OpenAI.
+
+- `OMEGA_LOCAL_MODEL` defaults to `qwen3:4b` (use a locally installed `name:tag`, without an `ollama:` prefix). `OMEGA_LOCAL_TIMEOUT_MS` defaults to `90000` and accepts 1000–120000 ms.
+- The synthetic `isAdult` change tests one missing boundary. Scout has no tools, handoffs or memory. Ollama receives a JSON Schema, `think: false`, temperature 0, a 1024-token context, 160 generated tokens and `keep_alive: 0` to unload after the probe. Unexpected reasoning text, partial answers and wrong assertions fail; the controller checks the exact object independently and does not execute it.
+- Exit 0 means validated, 1 means failed, 2 means blocked before inference. Each invocation writes a fresh private `runs/rehearsal/local-*/scout.json` receipt with status and, when available, tag, digest, Omega run/trace IDs, elapsed agent time (including model loading), token counts and validation details. A trace ID is not a stored transcript or workflow proof. If memory is insufficient, free RAM before another explicitly authorized attempt.
+- `npm test` uses injected offline responses, not the local server. The fake Tirion subprocess is a separate adapter experiment, not evidence of generation.
+
+## Optional provider and Sonar configuration
+
+Set the variables named in `.env.example` in the launching environment, not in Git. For one explicitly requested OpenAI SDK probe, configure `OMEGA_MODEL=openai:<model>` and the vendor's `OPENAI_API_KEY`, then run `npm run smoke:omega -- --live`. This checks a short text response, not tool or schema compatibility. It disables retries, limits the transport to one request and never falls back to Echo. Omega CLI ChatGPT OAuth is not a documented credential source for this SDK route. Never copy OAuth tokens into environment variables.
+
+The local doctor checks configuration presence only. The [Sonar workflow](.github/workflows/sonar.yml) runs on manual dispatch from main or an explicitly marked main commit containing `[scan-both]`. It sends source to SonarCloud. Protect main and the sonar environment. Configure a fresh `SONAR_TOKEN` secret with analysis and project read access. The organization and product key are fixed for this repo. Override `SONAR_LAB_PROJECT_KEY` if needed. Disable automatic analysis before running CI scans.
+
+Run `npm run test:sonar` for offline gate tests and `npm run sonar:prepare` to reconstruct the separate lab commit locally. The workflow checks the trusted checkout, lab parent, patch, test hash, compute task, analysis revision, freshness and exact analysis gate. Only an OK lab result backed by the Docker proof qualifies for human review. The workflow never approves or merges. Inspect the sanitized receipt artifact on GitHub Actions. Current lab issues are advisory and may be unavailable. A product scan cannot qualify the lab patch.
+
+## Phase 2C crash recovery
+
+Run `npm run demo:prepare` to check the recorded Regression Lab handoff and the cached Linux Node image. Run `npm run test:recovery` for the automated demonstration. It kills a child process at two different boundaries, starts a fresh verifier for each, then resumes each completed job again to check idempotence. The test compares the local inference ledger before and after. Docker Desktop must be running with the pinned image already present.
+
+For a manual drill, run the following in PowerShell in the project directory.
+
+```powershell
+npm.cmd run demo:run -- --pause-after generation
+# Copy the printed id, then press Ctrl+C and wait for the process to exit.
+npm.cmd run demo:resume -- --job <id>
+npm.cmd run demo:inspect -- --job <id>
+```
+
+The printed id identifies this drill under `runs/recovery/`. The report also includes the stable source job, effect, invocation, test and patch identifiers. The input in `examples/recorded-generation.json` is an exact recorded handoff from the previously successful isolated Tirion run. A pinned digest limits replay to this reviewed example. The demo never starts a generation worker or requests inference. It runs the real Omega Verifier against fresh offline Docker copies of both revisions. A successful report requires the expected assertion failure on the original, three passes on the fix and a passing suite after both baselines pass.
+
+- `generation` pauses after Omega records success. Resume requires journal replay.
+- `sealed` pauses after the handoff is sealed and before Omega records success. Resume uses the validated receipt and preserves the unfinished journal.
+- `started` pauses before output capture. Resume blocks for review because the outcome is unknown.
+
+Evidence includes the intent, one sealed test, Omega journal, recovery owner, per-step results and final report. The original worker must be gone before another process claims recovery. A second interruption during verification requires manual review of the existing owner and evidence. The files provide consistency checks within a trusted local workspace. They are not signed attestations. Arbitrary live jobs, unattended scheduling, Sonar analysis and publication remain outside this drill.

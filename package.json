@@ -1,0 +1,50 @@
+{
+  "name": "your-shift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "npm run doctor",
+    "doctor": "tsx src/cli/doctor.ts",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
+    "test:docker": "tsx --test tests/docker.integration.ts",
+    "lab:setup": "tsx src/cli/proof.ts setup",
+    "proof:demo": "tsx src/cli/proof.ts demo",
+    "proof:negative": "tsx src/cli/proof.ts negative",
+    "proof:live": "tsx src/cli/live.ts",
+    "demo:prepare": "tsx src/cli/recovery.ts prepare",
+    "demo:run": "tsx src/cli/recovery.ts run",
+    "demo:resume": "tsx src/cli/recovery.ts resume",
+    "demo:inspect": "tsx src/cli/recovery.ts inspect",
+    "test:recovery": "tsx --test tests/recovery.integration.ts",
+    "sonar:prepare": "tsx src/cli/sonar.ts prepare",
+    "sonar:gate": "tsx src/cli/sonar.ts gate",
+    "test:sonar": "tsx --test tests/sonar.test.ts",
+    "smoke:omega": "tsx src/cli/omega.ts",
+    "smoke:local": "tsx src/cli/local.ts",
+    "smoke:durability": "tsx src/cli/durability.ts",
+    "smoke:sandbox": "tsx src/cli/sandbox.ts",
+    "typecheck": "tsc --noEmit",
+    "validate": "omega validate --spec omega.agent.json --json",
+    "workflow": "omega workflow run omega.workflow.json --input hello --json",
+    "framework": "omega framework check .omega/framework/your-shift/omega.framework.json --json",
+    "check:scaffold": "tsx scripts/check-scaffold.ts",
+    "prepack": "npm run check:scaffold",
+    "omega": "omega",
+    "check:omega": "node -e \"Promise.all(['core','sdk','memory'].map(part => import('@future-agi/omega-' + part))).then(() => console.log('Omega modules loaded'))\""
+  },
+  "dependencies": {
+    "@future-agi/omega": "1.5.0",
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

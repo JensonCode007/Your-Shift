@@ -1,0 +1,48 @@
+name: Your Shift CI
+on:
+  workflow_call:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.22.2'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - name: Tests and coverage
+        run: |
+          mkdir -p coverage
+          node --import tsx --test --experimental-test-coverage --test-coverage-include='src/**/*.ts' \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/*.test.ts tests/*.test.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          if-no-files-found: error
+      - name: Omega offline checks
+        env:
+          OMEGA_HOME: ${{ runner.temp }}/omega-checks
+        run: |
+          npm run validate
+          npm run omega -- workflow validate omega.workflow.json --json
+          npm run omega -- eval --spec omega.agent.json --suite omega.eval.json --json
+          npm run omega -- simulate --spec omega.agent.json --scenario omega.simulation.json --json
+          npm run framework
+      - name: Docker and forced restart checks
+        run: |
+          docker pull node@sha256:9f6d5975c7dca860947d3915877f85607946403fc55349f39b4bc3688448bb6e
+          npm run test:docker
+          npm run test:recovery

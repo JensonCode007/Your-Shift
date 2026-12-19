@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "your-shift-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "your-shift",
+            "bundleId": "your-shift-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/your-shift.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/your-shift-framework-your-shift-agent-eval.json"
+  ],
+  "id": "your-shift-framework-your-shift-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "your-shift",
+        "bundleId": "your-shift-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}
