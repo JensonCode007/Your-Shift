@@ -47,6 +47,8 @@ test('only matching analysis passes and Scout receives bounded component evidenc
   const read = mock({'api/issues/search':{issues:[finding,{...finding,component:'other:src/discount.js'}]}});
   const receipt = await gate(scan,read,true);
   assert.ok(receipt.passed);
+  assert.equal(receipt.branch,'master');
+  assert.equal((await gate(scan,read,false)).branch,'main');
   assert.deepEqual(receipt.findings,[{file:'src/discount.js',line:1,rule:'javascript:S1',severity:'MAJOR'}]);
   assert.equal((await gate(scan,read,false)).findings,undefined);
 });

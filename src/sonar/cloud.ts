@@ -43,8 +43,8 @@ export function cloud(token: string, transport = fetch) {
 type ReadApi = ReturnType<typeof cloud>;
 export interface Scan { project: string; revision: string; taskId: string; startedAt: number }
 
-async function latest(read: ReadApi, scan: Scan, analysisId: string) {
-  const data = await read('api/project_analyses/search',{ project: scan.project, ps: '1' });
+async function latest(read: ReadApi, scan: Scan, analysisId: string, branch: string) {
+  const data = await read('api/project_analyses/search',{ project: scan.project, branch, ps: '1' });
   const item = data.analyses?.[0];
   requireValue(item?.key === analysisId && item.revision === scan.revision && fullSha(item.revision), 'STALE_OR_WRONG_REVISION');
   const time = Date.parse(item.date);
@@ -56,7 +56,7 @@ async function latest(read: ReadApi, scan: Scan, analysisId: string) {
 // Issue search is current-project data. Keep only bounded metadata and never
 // send issue descriptions, paths from other components or server prose to Scout.
 export async function scoutFindings(read: ReadApi, project: string) {
-  const { issues } = await read('api/issues/search', { componentKeys: project, resolved: 'false', ps: '100' });
+  const { issues } = await read('api/issues/search', { componentKeys: project, branch: 'master', resolved: 'false', ps: '100' });
   requireValue(Array.isArray(issues), 'INVALID_FINDINGS');
   return issues.filter(i => i?.component === project + ':src/discount.js' &&
     typeof i.rule === 'string' && key.test(i.rule) && Number.isSafeInteger(i.line) && i.line > 0 &&
@@ -76,15 +76,16 @@ export async function gate(scan: Scan, read: ReadApi, lab: boolean, wait = async
     }
     const analysisId = task.analysisId;
     requireValue(task.status === 'SUCCESS' && typeof analysisId === 'string' && key.test(analysisId), 'COMPUTE_FAILED');
-    const analyzedAt = await latest(read, scan, analysisId);
+    const branch = lab ? 'master' : 'main';
+    const analyzedAt = await latest(read, scan, analysisId, branch);
     const { projectStatus } = await read('api/qualitygates/project_status',{ analysisId });
     const status = projectStatus?.status;
     requireValue(['OK','ERROR','WARN','NONE'].includes(status), 'UNKNOWN_GATE');
     const failed = (projectStatus.conditions ?? []).filter((c: {status:string}) => c.status !== 'OK')
       .map((c: {metricKey:string}) => typeof c.metricKey === 'string' && key.test(c.metricKey) ? c.metricKey : 'unknown');
     const findings = lab ? await scoutFindings(read, project).catch(() => null) : undefined;
-    await latest(read, scan, analysisId);
-    return { ...scan, analysisId, analyzedAt, status, failed, findings,
+    await latest(read, scan, analysisId, branch);
+    return { ...scan, branch, analysisId, analyzedAt, status, failed, findings,
       dashboard: host + '/dashboard?id=' + encodeURIComponent(project),
       passed: status === 'OK' && failed.length === 0 };
   }
