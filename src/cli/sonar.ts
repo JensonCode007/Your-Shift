@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { git } from '../proof/lab.js';
 import { fullSha } from '../proof/inspect.js';
 import { runRoot } from '../security/probes.js';
-import { stageLab } from '../sonar/candidate.js';
+import { stageLab, verifyScanDirectory } from '../sonar/candidate.js';
 import { cloud, config, gate, GateError, scannerTask } from '../sonar/cloud.js';
 
 const env = process.env;
@@ -51,13 +51,10 @@ async function main() {
   }
   if (action !== 'gate') throw new GateError('INVALID_COMMAND');
   const prior = JSON.parse(readFileSync(state,'utf8'));
-  if (JSON.stringify(prior.identity) !== JSON.stringify(identity) ||
-      (lab ? !/^runs\/sonar\/regression-lab-[a-zA-Z0-9]{6}$/.test(prior.directory) : prior.directory !== '.')) {
+  if (JSON.stringify(prior.identity) !== JSON.stringify(identity) || (!lab && prior.directory !== '.')) {
     throw new GateError('MANIFEST_CHANGED');
   }
-  if (lab && (git(prior.directory,['rev-parse','HEAD']).trim() !== revision ||
-      git(prior.directory,['diff','HEAD','--name-only']) ||
-      git(prior.directory,['ls-files','--others','--','src','tests']))) throw new GateError('SOURCE_CHANGED');
+  if (lab) verifyScanDirectory(prior.directory,revision);
   const taskId = scannerTask(readFileSync(join(prior.directory,'.scannerwork','report-task.txt'),'utf8'),project);
   const scan = { project, revision, taskId, startedAt:prior.startedAt };
   try {

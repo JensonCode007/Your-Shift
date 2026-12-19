@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cloud, config, gate, scannerTask } from '../src/sonar/cloud.js';
-import { stageLab } from '../src/sonar/candidate.js';
+import { stageLab, verifyScanDirectory } from '../src/sonar/candidate.js';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const scan = { project:'lab', revision:'a'.repeat(40), taskId:'task', startedAt:Date.now() };
 const task = { id:'task', type:'REPORT', componentKey:'lab', status:'SUCCESS', analysisId:'exact' };
@@ -24,6 +26,11 @@ test('exact candidate commit reproducibly adds only the recorded patch', () => {
   assert.equal(first.revision,second.revision);
   assert.equal(first.revision,'a264f2f726a8f0514058be9c39324ddbd3016dc0');
   assert.notEqual(first.revision,first.fixedSha);
+  verifyScanDirectory(first.directory,first.revision);
+  assert.throws(() => verifyScanDirectory('../other',first.revision), /INVALID_DIRECTORY/);
+  assert.throws(() => verifyScanDirectory(first.directory,first.fixedSha), /SOURCE_CHANGED/);
+  writeFileSync(join(second.directory,'tests','unexpected.js'),'// injected control',{flag:'wx'});
+  assert.throws(() => verifyScanDirectory(second.directory,second.revision), /SOURCE_CHANGED/);
 });
 
 test('separate projects and trusted scanner metadata required', () => {
