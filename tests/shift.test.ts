@@ -63,6 +63,8 @@ test('simulated six hours checks 24 intervals and dispatches only once',async t=
   const result = shift.finish();
   assert.equal(result.inspections,24);
   assert.equal(result.campaign.completed,24);
+  assert.deepEqual(result.campaign.scenarios.map(s=>s.index),Array.from({length:24},(_,i)=>i));
+  assert.match(readFileSync(join(shift.dir,'report.md'),'utf8'),/Half refund \| divisor 2 \| 1601 \| 800 \| 801 \| 801/);
   assert.equal(result.campaign.complete,true);
   assert.equal(result.passed,true);
   assert.match(readFileSync(join(shift.dir,'report.md'),'utf8'),/24 of 24 complete/);

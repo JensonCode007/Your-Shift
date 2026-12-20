@@ -3,7 +3,7 @@ on:
   workflow_call:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, codex/shift-review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,10 @@ jobs:
         with:
           node-version: '22.22.2'
           package-manager-cache: false
+      - name: Verify the judge dashboard before installing dependencies
+        run: node --experimental-strip-types --test dashboard/viewer.test.mjs
       - run: npm ci --ignore-scripts
+      - run: npm run scenarios
       - run: npm run typecheck
       - run: node --check dashboard/app.js
       - name: Tests and coverage

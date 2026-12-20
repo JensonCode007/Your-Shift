@@ -9,6 +9,7 @@
   "scripts": {
     "start": "npm run doctor",
     "dashboard": "node --experimental-strip-types dashboard/server.ts",
+    "scenarios": "tsx src/cli/scenarios.ts",
     "doctor": "tsx src/cli/doctor.ts",
     "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
     "test:docker": "tsx --test tests/docker.integration.ts",

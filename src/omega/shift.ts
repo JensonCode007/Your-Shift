@@ -7,6 +7,7 @@ import { budget } from './budget.js';
 import { runRoot } from '../security/probes.js';
 import { sha256 } from '../proof/inspect.js';
 import { campaignSize, type Finding } from '../proof/campaign.js';
+import { checkScenario } from '../proof/scenarios.js';
 
 export const liveMs = 6 * 3600000;
 export const minMemory = 6 * 1024 + 128;
@@ -21,7 +22,8 @@ type State = 'START' | 'RESUME' | 'PAUSE' | 'QUEUED' | 'INSPECT' | 'DEFER' | 'DI
   'VERIFIED' | 'BLOCKED' | 'REJECTED' | 'UNCHANGED' | 'HEARTBEAT' | 'GAP' | 'END' |
   'PROBE_START' | 'PROBE_RESULT' | 'PROBE_FAILED';
 type Detail = { key?: string; epoch?: string; jobId?: string; reason?: string; retryAt?: number;
-  evidence?: string; traceId?: string; testHash?: string; remaining?: number; finding?: Finding; index?: number };
+  evidence?: string; traceId?: string; testHash?: string; remaining?: number; finding?: Finding; index?: number;
+  scenario?: ReturnType<typeof checkScenario> };
 type Event = Detail & { sequence: number; timestamp: string; type: State; availableMiB: number; previous: string };
 export type Outcome = Detail & { type: 'VERIFIED' | 'BLOCKED' | 'REJECTED' };
 export interface Actions {
@@ -127,7 +129,8 @@ export function openShift(id:string, actions: Actions, root = runRoot('shifts'))
     const findings = entries.flatMap(e=>e.type==='PROBE_RESULT' && e.finding ? [e.finding] : []);
     const gaps = findings.filter(f=>f.coverage==='gap');
     const missing = Array.from({length:planned},(_,i)=>i).filter(i=>!findings.some(f=>f.index===i));
-    const campaign = {planned, completed:findings.length, missing,
+    const scenarios = entries.flatMap(e=>e.type==='PROBE_RESULT' && e.scenario ? [e.scenario] : []);
+    const campaign = {planned, completed:findings.length, missing, scenarios,
       complete:missing.length===0 && findings.length===planned,
       baseline:findings.filter(f=>f.coverage==='baseline').length,
       addedByBoundary:findings.filter(f=>f.coverage==='boundary').length,
@@ -163,6 +166,14 @@ export function openShift(id:string, actions: Actions, root = runRoot('shifts'))
       '| --- | --- | ---: | --- |',
       ...c.findings.map(f=>'| '+f.name+' | '+(f.coverage==='gap'?'additional input needed':f.coverage)+
         ' | '+f.witness+' | '+f.expected+' |'),
+      '', '## Separate deterministic fixtures', '',
+      'Each row checks two neighboring controls and one regression. These fixtures use no model requests.', '',
+      '| Fixture | Setting | Input | Original | Fixed | Expected |',
+      '| --- | --- | ---: | --- | --- | --- |',
+      ...c.scenarios.map(({name,setting,parameter,samples}) => {
+        const {value,before,after,want} = samples[1];
+        return '| '+[name,setting+' '+parameter,value,before,after,want].join(' | ')+' |';
+      }),
       '', 'See report.json and events.jsonl for evidence. Human review required.', ''
     ];
     writeFileSync(join(dir,'report.md'),lines.join('\n'),{flag:'wx',flush:true,mode:0o600});
@@ -237,9 +248,11 @@ export function openShift(id:string, actions: Actions, root = runRoot('shifts'))
       try {
         const finding = await actions.probe(index,stop);
         if (finding.index!==index || actions.now()>=deadline || stop.aborted) throw new Error('Invalid probe');
-        record('PROBE_RESULT',{...info,finding});
+        const scenario = checkScenario(index);
+        if (!scenario.verified) throw new Error('Unexpected fixture result');
+        record('PROBE_RESULT',{...info,finding,scenario});
       } catch {
-        record('PROBE_FAILED',{...info,reason:'Incomplete sandbox probe'});
+        record('PROBE_FAILED',{...info,reason:'Incomplete probe or fixture check'});
       }
     }
     if (mode==='rehearsal' && final() && index>=planned-1 && !signal.aborted) {

@@ -26,6 +26,18 @@ The [reviewed log](runs/public/shift.json) contains 459 timestamped events and t
 
 Tirion was the primary development agent. ChatGPT and Codex assisted with troubleshooting, recovery, testing, scheduling, the dashboard and CI. The runtime uses Future AGI Omega, Docker, Git and Node.js. See the [Night Shift checklist](docs/NIGHT-SHIFT.md) and [SonarQube project](https://sonarcloud.io/dashboard?id=JensonCode007_Your-Shift).
 
+## Try three more regression examples
+
+On the review branch, run `npm ci --ignore-scripts` once and then `npm run scenarios`. The 24 examples run locally without Docker, model calls or credentials. Each compares the original and fixed logic at three adjacent inputs.
+
+| Rule | Failing example | Expected result |
+| --- | --- | --- |
+| Pagination | Five results with five per page | One page |
+| Access expiry | Access at the exact expiry second | Denied |
+| Half refund | Half of 201 cents, rounding half cents up | 101 cents |
+
+Future shifts pair each discount inspection with one of these deterministic examples. The generated report lists the examples separately and the event log includes both neighboring controls. These are hand-written fixtures added after the [recorded shift](runs/public/report.md). Tirion generated the discount test alone.
+
 ## How a team could use this
 
 Consider a checkout team that reviews pricing fixes each morning. Its first pilot could take one approved change to a pure function and ask whether any existing test fails on the parent revision. A reviewer would get the missing example, both test results and the remaining gaps before deciding what to merge.
