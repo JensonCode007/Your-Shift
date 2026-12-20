@@ -4,9 +4,16 @@ Three Omega agents for regression testing: Scout assesses a fix, Engineer delega
 
 **What happens at exactly 1000?** The existing tests checked 999 and 1001. Both passed even when a customer at the threshold lost the discount. Tirion generated a test for the missing case. In fresh Docker containers it failed on the original code, passed three times on the fix, then passed with the existing suite.
 
+## Best-tier evidence for judges
+
+The [`feature` branch](https://github.com/JensonCode007/Your-Shift/tree/feature) demonstrates both Best-tier requirements for the Regression Lab. The [submitted version](https://github.com/JensonCode007/Your-Shift/tree/58246c1cc300b6229ed3eb3a72d239749ae11abe) and its six-hour run remain available separately.
+
+1. **Omega hands every agent-authored code change to Tirion.** The only permitted change is one regression test. Engineer delegates it to an isolated Tirion worker. Verifier runs the same test against both versions in Docker. [See the recorded handoff and results](runs/public/report.md).
+2. **SonarQube must pass before a merge to `main`.** Open the [feature pull request](https://github.com/JensonCode007/Your-Shift/pulls?q=is%3Apr+head%3Afeature) and select **Checks**. GitHub requires both `verify` and `SonarQube PR gate`, including for administrators. The [PR workflow](.github/workflows/ci.yml) waits for the product quality gate. The [separate lab review](#omega-review-of-sonarqube-results) evaluates the generated test. Agents cannot merge changes.
+
 ## Quickstart for judges
 
-1. With Git and Node.js 22.18+ installed, run `git clone https://github.com/JensonCode007/Your-Shift.git`.
+1. With Git and Node.js 22.18+ installed, run `git clone --branch feature https://github.com/JensonCode007/Your-Shift.git`.
 2. Run `cd Your-Shift`, then `npm run dashboard` (PowerShell users can use `npm.cmd`).
 3. Open [127.0.0.1:4317](http://127.0.0.1:4317). Viewing the saved run needs no npm install, Docker, model or API key.
 4. Select **Evidence** for the failing and passing test, then **Activity** for the [six-hour log](runs/public/shift.json). Read the [morning report](runs/public/report.md).
@@ -28,7 +35,7 @@ Tirion was the primary development agent. ChatGPT and Codex assisted with troubl
 
 ## Try three more regression examples
 
-On the review branch, run `npm ci --ignore-scripts` once and then `npm run scenarios`. The 24 examples run locally without Docker, model calls or credentials. Each compares the original and fixed logic at three adjacent inputs.
+On `feature`, run `npm ci --ignore-scripts` once and then `npm run scenarios`. The 24 examples run locally without Docker, model calls or credentials. Each compares the original and fixed logic at three adjacent inputs.
 
 | Rule | Failing example | Expected result |
 | --- | --- | --- |

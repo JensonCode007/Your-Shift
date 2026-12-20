@@ -3,7 +3,7 @@ on:
   workflow_call:
   pull_request:
   push:
-    branches: [main, codex/shift-review]
+    branches: [main, feature]
   workflow_dispatch:
 permissions:
   contents: read
