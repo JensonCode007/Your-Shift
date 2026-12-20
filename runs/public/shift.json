@@ -1,0 +1,4939 @@
+{
+  "runs": [
+    {
+      "id": "live-QivHcQ",
+      "start": 1797704178688,
+      "mode": "live",
+      "deadline": 1797725778688,
+      "limit": 2
+    }
+  ],
+  "m": {
+    "id": "live-QivHcQ",
+    "start": 1797704178688,
+    "mode": "live",
+    "deadline": 1797725778688,
+    "limit": 2
+  },
+  "events": [
+    {
+      "type": "START",
+      "time": 1797704178729,
+      "ram": 7549,
+      "left": 2,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:16:18.729Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797704178735,
+      "ram": 7548,
+      "left": 2,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:16:18.735Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797704179907,
+      "ram": 7602,
+      "left": 2,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:16:19.907Z"
+    },
+    {
+      "type": "DISPATCH",
+      "time": 1797704179912,
+      "ram": 7602,
+      "left": 2,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:16:19.912Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704239915,
+      "ram": 3226,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:17:19.915Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704299922,
+      "ram": 3282,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:18:19.922Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704359936,
+      "ram": 3252,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:19:19.936Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704419936,
+      "ram": 7254,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:20:19.936Z"
+    },
+    {
+      "type": "VERIFIED",
+      "time": 1797704421225,
+      "ram": 7268,
+      "left": 0,
+      "reason": "PASS",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:20:21.225Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797704421226,
+      "ram": 7268,
+      "left": 0,
+      "reason": "",
+      "index": 0,
+      "finding": null,
+      "utc": "2026-12-19T18:20:21.226Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797704422144,
+      "ram": 7272,
+      "left": 0,
+      "reason": "",
+      "index": 0,
+      "finding": {
+        "name": "exclusive",
+        "coverage": "boundary",
+        "witness": 1000,
+        "expected": true,
+        "differences": 1,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T18:20:22.144Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704482153,
+      "ram": 7837,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:21:22.153Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704542190,
+      "ram": 7635,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:22:22.190Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704602225,
+      "ram": 7824,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:23:22.225Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704662270,
+      "ram": 8085,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:24:22.270Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704722305,
+      "ram": 8061,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:25:22.305Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704782341,
+      "ram": 7893,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:26:22.341Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704842374,
+      "ram": 7707,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:27:22.374Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704902381,
+      "ram": 7926,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:28:22.381Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797704962416,
+      "ram": 7893,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:29:22.416Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705022423,
+      "ram": 8067,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:30:22.423Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797705078742,
+      "ram": 8030,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:31:18.742Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797705079898,
+      "ram": 8020,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:31:19.898Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797705079900,
+      "ram": 8020,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:31:19.900Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797705079902,
+      "ram": 8020,
+      "left": 0,
+      "reason": "",
+      "index": 1,
+      "finding": null,
+      "utc": "2026-12-19T18:31:19.902Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797705081891,
+      "ram": 7929,
+      "left": 0,
+      "reason": "",
+      "index": 1,
+      "finding": {
+        "name": "early",
+        "coverage": "baseline",
+        "witness": 999,
+        "expected": false,
+        "differences": 5,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T18:31:21.891Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705141902,
+      "ram": 7914,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:32:21.902Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705201943,
+      "ram": 7736,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:33:21.943Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705261999,
+      "ram": 7683,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:34:21.999Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705322020,
+      "ram": 7516,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:35:22.020Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705382060,
+      "ram": 7846,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:36:22.060Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705442095,
+      "ram": 7671,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:37:22.095Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705502129,
+      "ram": 7649,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:38:22.129Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705562174,
+      "ram": 7893,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:39:22.174Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705622213,
+      "ram": 7914,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:40:22.213Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705682255,
+      "ram": 7911,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:41:22.255Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705742301,
+      "ram": 7675,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:42:22.301Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705802334,
+      "ram": 7770,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:43:22.334Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705862371,
+      "ram": 7886,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:44:22.371Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797705922410,
+      "ram": 7977,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:45:22.410Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797705978746,
+      "ram": 7751,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:46:18.746Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797705980140,
+      "ram": 7630,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:46:20.140Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797705980145,
+      "ram": 7630,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:46:20.145Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797705980147,
+      "ram": 7629,
+      "left": 0,
+      "reason": "",
+      "index": 2,
+      "finding": null,
+      "utc": "2026-12-19T18:46:20.147Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797705981067,
+      "ram": 7586,
+      "left": 0,
+      "reason": "",
+      "index": 2,
+      "finding": {
+        "name": "reversed",
+        "coverage": "baseline",
+        "witness": 999,
+        "expected": false,
+        "differences": 23,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T18:46:21.067Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706041080,
+      "ram": 9020,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:47:21.080Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706101122,
+      "ram": 9038,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:48:21.122Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706161155,
+      "ram": 9054,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:49:21.155Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706221202,
+      "ram": 9041,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:50:21.202Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706281240,
+      "ram": 9032,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:51:21.240Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706341284,
+      "ram": 9038,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:52:21.284Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706401325,
+      "ram": 9234,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:53:21.325Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706461371,
+      "ram": 9204,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:54:21.371Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706521413,
+      "ram": 9186,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:55:21.413Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706581447,
+      "ram": 9182,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:56:21.447Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706641481,
+      "ram": 9184,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:57:21.481Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706701517,
+      "ram": 9167,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:58:21.517Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706761549,
+      "ram": 9169,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T18:59:21.549Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706821586,
+      "ram": 9173,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:00:21.586Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797706878751,
+      "ram": 9168,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:01:18.751Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797706880357,
+      "ram": 9154,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:01:20.357Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797706880361,
+      "ram": 9154,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:01:20.361Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797706880363,
+      "ram": 9154,
+      "left": 0,
+      "reason": "",
+      "index": 3,
+      "finding": null,
+      "utc": "2026-12-19T19:01:20.363Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797706881424,
+      "ram": 9090,
+      "left": 0,
+      "reason": "",
+      "index": 3,
+      "finding": {
+        "name": "equality-only",
+        "coverage": "baseline",
+        "witness": 1001,
+        "expected": true,
+        "differences": 12,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T19:01:21.424Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797706941430,
+      "ram": 9154,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:02:21.430Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707001462,
+      "ram": 9139,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:03:21.462Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707061504,
+      "ram": 9152,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:04:21.504Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707121547,
+      "ram": 9146,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:05:21.547Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707181594,
+      "ram": 9109,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:06:21.594Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707241632,
+      "ram": 9110,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:07:21.632Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707301677,
+      "ram": 9212,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:08:21.677Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707361710,
+      "ram": 9181,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:09:21.710Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707421753,
+      "ram": 9172,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:10:21.753Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707481791,
+      "ram": 9165,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:11:21.791Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707541826,
+      "ram": 9168,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:12:21.826Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707601872,
+      "ram": 9161,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:13:21.872Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707661918,
+      "ram": 9157,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:14:21.918Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707721959,
+      "ram": 9148,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:15:21.959Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797707778754,
+      "ram": 9148,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:16:18.754Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797707780329,
+      "ram": 9140,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:16:20.329Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797707780333,
+      "ram": 9140,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:16:20.333Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797707780335,
+      "ram": 9140,
+      "left": 0,
+      "reason": "",
+      "index": 4,
+      "finding": null,
+      "utc": "2026-12-19T19:16:20.335Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797707781334,
+      "ram": 9074,
+      "left": 0,
+      "reason": "",
+      "index": 4,
+      "finding": {
+        "name": "always-eligible",
+        "coverage": "baseline",
+        "witness": 999,
+        "expected": false,
+        "differences": 11,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T19:16:21.334Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707841340,
+      "ram": 9132,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:17:21.340Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707901384,
+      "ram": 9115,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:18:21.384Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797707961421,
+      "ram": 9138,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:19:21.421Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708021470,
+      "ram": 9130,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:20:21.470Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708081503,
+      "ram": 9077,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:21:21.503Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708141548,
+      "ram": 9113,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:22:21.548Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708201596,
+      "ram": 9209,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:23:21.596Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708261639,
+      "ram": 9147,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:24:21.639Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708321688,
+      "ram": 9151,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:25:21.688Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708381722,
+      "ram": 9149,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:26:21.722Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708441771,
+      "ram": 9145,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:27:21.771Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708501804,
+      "ram": 9149,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:28:21.804Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708561848,
+      "ram": 9136,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:29:21.848Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708621889,
+      "ram": 9138,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:30:21.889Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797708678763,
+      "ram": 9137,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:31:18.763Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797708680391,
+      "ram": 9127,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:31:20.391Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797708680395,
+      "ram": 9127,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:31:20.395Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797708680397,
+      "ram": 9127,
+      "left": 0,
+      "reason": "",
+      "index": 5,
+      "finding": null,
+      "utc": "2026-12-19T19:31:20.397Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797708681457,
+      "ram": 9077,
+      "left": 0,
+      "reason": "",
+      "index": 5,
+      "finding": {
+        "name": "never-eligible",
+        "coverage": "baseline",
+        "witness": 1001,
+        "expected": true,
+        "differences": 13,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T19:31:21.457Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708741465,
+      "ram": 9125,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:32:21.465Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708801503,
+      "ram": 9109,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:33:21.503Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708861549,
+      "ram": 9128,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:34:21.549Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708921588,
+      "ram": 9121,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:35:21.588Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797708981629,
+      "ram": 9115,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:36:21.629Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709041664,
+      "ram": 9111,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:37:21.664Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709101701,
+      "ram": 9209,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:38:21.701Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709161740,
+      "ram": 9165,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:39:21.740Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709221788,
+      "ram": 9145,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:40:21.788Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709281822,
+      "ram": 9138,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:41:21.822Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709341857,
+      "ram": 9095,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:42:21.857Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709401893,
+      "ram": 9085,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:43:21.893Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709461930,
+      "ram": 9087,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:44:21.930Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709521972,
+      "ram": 9042,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:45:21.972Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797709578769,
+      "ram": 9060,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:46:18.769Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797709580367,
+      "ram": 9053,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:46:20.367Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797709580371,
+      "ram": 9053,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:46:20.371Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797709580373,
+      "ram": 9052,
+      "left": 0,
+      "reason": "",
+      "index": 6,
+      "finding": null,
+      "utc": "2026-12-19T19:46:20.373Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797709581417,
+      "ram": 8988,
+      "left": 0,
+      "reason": "",
+      "index": 6,
+      "finding": {
+        "name": "round",
+        "coverage": "gap",
+        "witness": 999.5,
+        "expected": false,
+        "differences": 3,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T19:46:21.417Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709641427,
+      "ram": 9050,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:47:21.427Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709701468,
+      "ram": 9057,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:48:21.468Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709761509,
+      "ram": 9069,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:49:21.509Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709821542,
+      "ram": 9066,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:50:21.542Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709881583,
+      "ram": 9061,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:51:21.583Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797709941622,
+      "ram": 9069,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:52:21.622Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710001665,
+      "ram": 9171,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:53:21.665Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710061710,
+      "ram": 9137,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:54:21.710Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710121746,
+      "ram": 9116,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:55:21.746Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710181785,
+      "ram": 7899,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:56:21.785Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710241820,
+      "ram": 7548,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:57:21.820Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710301853,
+      "ram": 7184,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:58:21.853Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710361890,
+      "ram": 7455,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T19:59:21.890Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710421926,
+      "ram": 7399,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:00:21.926Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797710478771,
+      "ram": 7949,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:01:18.771Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797710480721,
+      "ram": 7947,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:01:20.721Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797710480726,
+      "ram": 7947,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:01:20.726Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797710480727,
+      "ram": 7946,
+      "left": 0,
+      "reason": "",
+      "index": 7,
+      "finding": null,
+      "utc": "2026-12-19T20:01:20.727Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797710482220,
+      "ram": 7809,
+      "left": 0,
+      "reason": "",
+      "index": 7,
+      "finding": {
+        "name": "ceiling",
+        "coverage": "gap",
+        "witness": 999.01,
+        "expected": false,
+        "differences": 4,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T20:01:22.220Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710542229,
+      "ram": 7859,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:02:22.229Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710602268,
+      "ram": 9178,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:03:22.268Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710662302,
+      "ram": 9224,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:04:22.302Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710722349,
+      "ram": 9247,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:05:22.349Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710782387,
+      "ram": 9252,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:06:22.387Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710842428,
+      "ram": 9252,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:07:22.428Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710902481,
+      "ram": 9257,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:08:22.481Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797710962529,
+      "ram": 9260,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:09:22.529Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711022575,
+      "ram": 9260,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:10:22.575Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711082621,
+      "ram": 9265,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:11:22.621Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711142657,
+      "ram": 9266,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:12:22.657Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711202704,
+      "ram": 9248,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:13:22.704Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711262741,
+      "ram": 9242,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:14:22.741Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711322779,
+      "ram": 9357,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:15:22.779Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797711378774,
+      "ram": 9336,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:16:18.774Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797711380376,
+      "ram": 9327,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:16:20.376Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797711380381,
+      "ram": 9327,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:16:20.381Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797711380383,
+      "ram": 9327,
+      "left": 0,
+      "reason": "",
+      "index": 8,
+      "finding": null,
+      "utc": "2026-12-19T20:16:20.383Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797711381506,
+      "ram": 9245,
+      "left": 0,
+      "reason": "",
+      "index": 8,
+      "finding": {
+        "name": "cents-rounding",
+        "coverage": "gap",
+        "witness": 999.999,
+        "expected": false,
+        "differences": 2,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T20:16:21.506Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711441626,
+      "ram": 9282,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:17:21.626Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711501674,
+      "ram": 9290,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:18:21.674Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711561711,
+      "ram": 9259,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:19:21.711Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711621756,
+      "ram": 9266,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:20:21.756Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711681797,
+      "ram": 9223,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:21:21.797Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711741839,
+      "ram": 9251,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:22:21.839Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711801873,
+      "ram": 9248,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:23:21.873Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711861917,
+      "ram": 9250,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:24:21.917Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711921952,
+      "ram": 9260,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:25:21.952Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797711981997,
+      "ram": 9256,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:26:21.997Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712042044,
+      "ram": 9265,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:27:22.044Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712102078,
+      "ram": 9263,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:28:22.078Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712162120,
+      "ram": 9264,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:29:22.120Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712222164,
+      "ram": 9358,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:30:22.164Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797712278780,
+      "ram": 9316,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:31:18.780Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797712280439,
+      "ram": 9308,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:31:20.439Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797712280444,
+      "ram": 9308,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:31:20.444Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797712280445,
+      "ram": 9308,
+      "left": 0,
+      "reason": "",
+      "index": 9,
+      "finding": null,
+      "utc": "2026-12-19T20:31:20.445Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797712281500,
+      "ram": 9198,
+      "left": 0,
+      "reason": "",
+      "index": 9,
+      "finding": {
+        "name": "float32",
+        "coverage": "gap",
+        "witness": 999.99999,
+        "expected": false,
+        "differences": 1,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T20:31:21.500Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712341520,
+      "ram": 9267,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:32:21.520Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712401565,
+      "ram": 9230,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:33:21.565Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712461610,
+      "ram": 9250,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:34:21.610Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712521649,
+      "ram": 9249,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:35:21.649Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712581694,
+      "ram": 9237,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:36:21.694Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712641733,
+      "ram": 9243,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:37:21.733Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712701773,
+      "ram": 9248,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:38:21.773Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712761814,
+      "ram": 9250,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:39:21.814Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712821847,
+      "ram": 9251,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:40:21.847Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712881881,
+      "ram": 9248,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:41:21.881Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797712941920,
+      "ram": 9217,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:42:21.920Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713001958,
+      "ram": 9208,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:43:21.958Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713061998,
+      "ram": 9218,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:44:21.998Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713122034,
+      "ram": 9328,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:45:22.034Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797713178792,
+      "ram": 9288,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:46:18.792Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797713180388,
+      "ram": 9272,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:46:20.388Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797713180392,
+      "ram": 9272,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:46:20.392Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797713180394,
+      "ram": 9271,
+      "left": 0,
+      "reason": "",
+      "index": 10,
+      "finding": null,
+      "utc": "2026-12-19T20:46:20.394Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797713181484,
+      "ram": 9190,
+      "left": 0,
+      "reason": "",
+      "index": 10,
+      "finding": {
+        "name": "whole-amounts",
+        "coverage": "gap",
+        "witness": 1000.01,
+        "expected": true,
+        "differences": 2,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T20:46:21.484Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713241501,
+      "ram": 9221,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:47:21.501Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713301547,
+      "ram": 9216,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:48:21.547Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713361589,
+      "ram": 9218,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:49:21.589Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713421637,
+      "ram": 9210,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:50:21.637Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713481685,
+      "ram": 9204,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:51:21.685Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713541725,
+      "ram": 9208,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:52:21.725Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713601761,
+      "ram": 9203,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:53:21.761Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713661796,
+      "ram": 9202,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:54:21.796Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713721841,
+      "ram": 9204,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:55:21.841Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713781881,
+      "ram": 9205,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:56:21.881Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713841921,
+      "ram": 9208,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:57:21.921Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713901968,
+      "ram": 9203,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:58:21.968Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797713962012,
+      "ram": 9196,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T20:59:22.012Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714022054,
+      "ram": 9202,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:00:22.054Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797714078804,
+      "ram": 9192,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:01:18.804Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797714080374,
+      "ram": 9183,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:01:20.374Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797714080378,
+      "ram": 9183,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:01:20.378Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797714080380,
+      "ram": 9183,
+      "left": 0,
+      "reason": "",
+      "index": 11,
+      "finding": null,
+      "utc": "2026-12-19T21:01:20.380Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797714081463,
+      "ram": 9132,
+      "left": 0,
+      "reason": "",
+      "index": 11,
+      "finding": {
+        "name": "truncated-boundary",
+        "coverage": "boundary",
+        "witness": 1000,
+        "expected": true,
+        "differences": 3,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T21:01:21.463Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714141483,
+      "ram": 9184,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:02:21.483Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714201521,
+      "ram": 9184,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:03:21.521Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714261563,
+      "ram": 9193,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:04:21.563Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714321596,
+      "ram": 9178,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:05:21.596Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714381633,
+      "ram": 9218,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:06:21.633Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714441679,
+      "ram": 9207,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:07:21.679Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714501727,
+      "ram": 9200,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:08:21.727Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714561774,
+      "ram": 9198,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:09:21.774Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714621820,
+      "ram": 9198,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:10:21.820Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714681857,
+      "ram": 9204,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:11:21.857Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714741895,
+      "ram": 9206,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:12:21.895Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714801938,
+      "ram": 9199,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:13:21.938Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714861979,
+      "ram": 9197,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:14:21.979Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797714922025,
+      "ram": 9198,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:15:22.025Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797714978821,
+      "ram": 9208,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:16:18.821Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797714980410,
+      "ram": 9199,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:16:20.410Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797714980415,
+      "ram": 9199,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:16:20.415Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797714980417,
+      "ram": 9199,
+      "left": 0,
+      "reason": "",
+      "index": 12,
+      "finding": null,
+      "utc": "2026-12-19T21:16:20.417Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797714981529,
+      "ram": 9146,
+      "left": 0,
+      "reason": "",
+      "index": 12,
+      "finding": {
+        "name": "absolute-value",
+        "coverage": "gap",
+        "witness": -1000,
+        "expected": false,
+        "differences": 1,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T21:16:21.529Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715041549,
+      "ram": 9206,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:17:21.549Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715101596,
+      "ram": 9196,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:18:21.596Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715161628,
+      "ram": 9203,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:19:21.628Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715221674,
+      "ram": 9199,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:20:21.674Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715281706,
+      "ram": 9170,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:21:21.706Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715341745,
+      "ram": 9216,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:22:21.745Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715401783,
+      "ram": 9211,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:23:21.783Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715461826,
+      "ram": 9212,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:24:21.826Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715521873,
+      "ram": 9214,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:25:21.873Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715581919,
+      "ram": 9211,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:26:21.919Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715641953,
+      "ram": 9179,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:27:21.953Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715701997,
+      "ram": 9203,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:28:21.997Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715762033,
+      "ram": 9202,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:29:22.033Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715822068,
+      "ram": 9205,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:30:22.068Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797715878834,
+      "ram": 9191,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:31:18.834Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797715880467,
+      "ram": 9185,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:31:20.467Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797715880472,
+      "ram": 9185,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:31:20.472Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797715880473,
+      "ram": 9185,
+      "left": 0,
+      "reason": "",
+      "index": 13,
+      "finding": null,
+      "utc": "2026-12-19T21:31:20.473Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797715881505,
+      "ram": 9121,
+      "left": 0,
+      "reason": "",
+      "index": 13,
+      "finding": {
+        "name": "zero-default",
+        "coverage": "gap",
+        "witness": 0,
+        "expected": false,
+        "differences": 1,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T21:31:21.505Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797715941516,
+      "ram": 9191,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:32:21.516Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716001549,
+      "ram": 9182,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:33:21.549Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716061585,
+      "ram": 9200,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:34:21.585Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716121621,
+      "ram": 9193,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:35:21.621Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716181658,
+      "ram": 6953,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:36:21.658Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716241670,
+      "ram": 5358,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:37:21.670Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716301707,
+      "ram": 5351,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:38:21.707Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716361754,
+      "ram": 5338,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:39:21.754Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716421798,
+      "ram": 7061,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:40:21.798Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716481841,
+      "ram": 7070,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:41:21.841Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716541876,
+      "ram": 9215,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:42:21.876Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716601923,
+      "ram": 9180,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:43:21.923Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716662230,
+      "ram": 9179,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:44:22.230Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716722266,
+      "ram": 9196,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:45:22.266Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797716778841,
+      "ram": 9197,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:46:18.841Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797716780463,
+      "ram": 9187,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:46:20.463Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797716780468,
+      "ram": 9187,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:46:20.468Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797716780470,
+      "ram": 9187,
+      "left": 0,
+      "reason": "",
+      "index": 14,
+      "finding": null,
+      "utc": "2026-12-19T21:46:20.470Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797716781585,
+      "ram": 9112,
+      "left": 0,
+      "reason": "",
+      "index": 14,
+      "finding": {
+        "name": "signed-32",
+        "coverage": "gap",
+        "witness": 2147483648,
+        "expected": true,
+        "differences": 3,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T21:46:21.585Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716841596,
+      "ram": 9163,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:47:21.596Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716901642,
+      "ram": 9168,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:48:21.642Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797716961691,
+      "ram": 9182,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:49:21.691Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717021774,
+      "ram": 9171,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:50:21.774Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717081815,
+      "ram": 9229,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:51:21.815Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717141851,
+      "ram": 9197,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:52:21.851Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717201888,
+      "ram": 9182,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:53:21.888Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717261923,
+      "ram": 9185,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:54:21.923Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717321969,
+      "ram": 9188,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:55:21.969Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717382007,
+      "ram": 9186,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:56:22.007Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717442052,
+      "ram": 9197,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:57:22.052Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717502085,
+      "ram": 9190,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:58:22.085Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717562124,
+      "ram": 9160,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T21:59:22.124Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717622166,
+      "ram": 9163,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:00:22.166Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797717678856,
+      "ram": 9169,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:01:18.856Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797717680453,
+      "ram": 9159,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:01:20.453Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797717680458,
+      "ram": 9159,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:01:20.458Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797717680459,
+      "ram": 9159,
+      "left": 0,
+      "reason": "",
+      "index": 15,
+      "finding": null,
+      "utc": "2026-12-19T22:01:20.459Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797717681467,
+      "ram": 9095,
+      "left": 0,
+      "reason": "",
+      "index": 15,
+      "finding": {
+        "name": "unsigned-32",
+        "coverage": "gap",
+        "witness": 4294967296,
+        "expected": true,
+        "differences": 3,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T22:01:21.467Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717741485,
+      "ram": 9155,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:02:21.485Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717801532,
+      "ram": 9148,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:03:21.532Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717861580,
+      "ram": 9145,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:04:21.580Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717921616,
+      "ram": 9149,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:05:21.616Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797717981661,
+      "ram": 9205,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:06:21.661Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718041702,
+      "ram": 9189,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:07:21.702Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718101744,
+      "ram": 9172,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:08:21.744Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718161789,
+      "ram": 9172,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:09:21.789Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718221834,
+      "ram": 9171,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:10:21.834Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718281876,
+      "ram": 9174,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:11:21.876Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718341910,
+      "ram": 9178,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:12:21.910Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718401950,
+      "ram": 9169,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:13:21.950Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718461986,
+      "ram": 9169,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:14:21.986Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718522023,
+      "ram": 9176,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:15:22.023Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797718578867,
+      "ram": 9171,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:16:18.867Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797718580425,
+      "ram": 9163,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:16:20.425Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797718580429,
+      "ram": 9163,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:16:20.429Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797718580431,
+      "ram": 9163,
+      "left": 0,
+      "reason": "",
+      "index": 16,
+      "finding": null,
+      "utc": "2026-12-19T22:16:20.431Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797718581525,
+      "ram": 9091,
+      "left": 0,
+      "reason": "",
+      "index": 16,
+      "finding": {
+        "name": "lexical",
+        "coverage": "baseline",
+        "witness": 999,
+        "expected": false,
+        "differences": 6,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T22:16:21.525Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718641537,
+      "ram": 9159,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:17:21.537Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718701572,
+      "ram": 9161,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:18:21.572Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718761612,
+      "ram": 9161,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:19:21.612Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718821648,
+      "ram": 9171,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:20:21.648Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718881690,
+      "ram": 9167,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:21:21.690Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797718941977,
+      "ram": 9184,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:22:21.977Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719001996,
+      "ram": 9179,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:23:21.996Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719062036,
+      "ram": 9175,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:24:22.036Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719122068,
+      "ram": 9172,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:25:22.068Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719182115,
+      "ram": 9170,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:26:22.115Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719242150,
+      "ram": 9180,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:27:22.150Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719302193,
+      "ram": 9179,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:28:22.193Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719362232,
+      "ram": 9176,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:29:22.232Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719422269,
+      "ram": 9178,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:30:22.269Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797719478879,
+      "ram": 9173,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:31:18.879Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797719480469,
+      "ram": 9163,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:31:20.469Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797719480474,
+      "ram": 9163,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:31:20.474Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797719480476,
+      "ram": 9163,
+      "left": 0,
+      "reason": "",
+      "index": 17,
+      "finding": null,
+      "utc": "2026-12-19T22:31:20.476Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797719481538,
+      "ram": 9119,
+      "left": 0,
+      "reason": "",
+      "index": 17,
+      "finding": {
+        "name": "wrong-unit",
+        "coverage": "baseline",
+        "witness": 1001,
+        "expected": true,
+        "differences": 8,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T22:31:21.538Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719541549,
+      "ram": 9160,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:32:21.549Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719601594,
+      "ram": 9145,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:33:21.594Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719661638,
+      "ram": 9158,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:34:21.638Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719721673,
+      "ram": 9166,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:35:21.673Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719781705,
+      "ram": 9204,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:36:21.705Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719841747,
+      "ram": 9190,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:37:21.747Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719901789,
+      "ram": 9173,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:38:21.789Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797719961833,
+      "ram": 9172,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:39:21.833Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720021867,
+      "ram": 9173,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:40:21.867Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720084717,
+      "ram": 9172,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:41:24.717Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720144758,
+      "ram": 9157,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:42:24.758Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720204802,
+      "ram": 9005,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:43:24.802Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720264834,
+      "ram": 8986,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:44:24.834Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720324877,
+      "ram": 9000,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:45:24.877Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797720378882,
+      "ram": 9007,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:46:18.882Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797720380537,
+      "ram": 8997,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:46:20.537Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797720380541,
+      "ram": 8997,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:46:20.541Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797720380543,
+      "ram": 8996,
+      "left": 0,
+      "reason": "",
+      "index": 18,
+      "finding": null,
+      "utc": "2026-12-19T22:46:20.543Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797720381592,
+      "ram": 8923,
+      "left": 0,
+      "reason": "",
+      "index": 18,
+      "finding": {
+        "name": "double-conversion",
+        "coverage": "baseline",
+        "witness": 999,
+        "expected": false,
+        "differences": 7,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T22:46:21.592Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720441597,
+      "ram": 8977,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:47:21.597Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720501632,
+      "ram": 8988,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:48:21.632Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720561676,
+      "ram": 8991,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:49:21.676Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720621714,
+      "ram": 8995,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:50:21.714Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720681755,
+      "ram": 9079,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:51:21.755Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720741801,
+      "ram": 9048,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:52:21.801Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720801835,
+      "ram": 9032,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:53:21.835Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720861879,
+      "ram": 9024,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:54:21.879Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720921922,
+      "ram": 9032,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:55:21.922Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797720981963,
+      "ram": 9030,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:56:21.963Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721042001,
+      "ram": 9035,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:57:22.001Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721102039,
+      "ram": 9017,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:58:22.039Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721162078,
+      "ram": 9025,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T22:59:22.078Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721222112,
+      "ram": 9030,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:00:22.112Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797721278884,
+      "ram": 9029,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:01:18.884Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797721280458,
+      "ram": 9021,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:01:20.458Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797721280463,
+      "ram": 9021,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:01:20.463Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797721280465,
+      "ram": 9021,
+      "left": 0,
+      "reason": "",
+      "index": 19,
+      "finding": null,
+      "utc": "2026-12-19T23:01:20.465Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797721281501,
+      "ram": 8970,
+      "left": 0,
+      "reason": "",
+      "index": 19,
+      "finding": {
+        "name": "upper-cap",
+        "coverage": "gap",
+        "witness": 10000,
+        "expected": true,
+        "differences": 7,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T23:01:21.501Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721341515,
+      "ram": 9013,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:02:21.515Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721401549,
+      "ram": 9005,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:03:21.549Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721461585,
+      "ram": 9007,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:04:21.585Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721521620,
+      "ram": 9010,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:05:21.620Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721581663,
+      "ram": 9069,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:06:21.663Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721641699,
+      "ram": 9037,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:07:21.699Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721701745,
+      "ram": 9026,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:08:21.745Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721761827,
+      "ram": 9026,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:09:21.827Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721821871,
+      "ram": 9025,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:10:21.871Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721881912,
+      "ram": 9023,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:11:21.912Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797721941956,
+      "ram": 9022,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:12:21.956Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722001999,
+      "ram": 9006,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:13:21.999Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722062032,
+      "ram": 9008,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:14:22.032Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722122079,
+      "ram": 9011,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:15:22.079Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797722178891,
+      "ram": 9012,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:16:18.891Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797722180515,
+      "ram": 8999,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:16:20.515Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797722180519,
+      "ram": 8999,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:16:20.519Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797722180521,
+      "ram": 8999,
+      "left": 0,
+      "reason": "",
+      "index": 20,
+      "finding": null,
+      "utc": "2026-12-19T23:16:20.521Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797722181552,
+      "ram": 8937,
+      "left": 0,
+      "reason": "",
+      "index": 20,
+      "finding": {
+        "name": "strict-next-unit",
+        "coverage": "baseline",
+        "witness": 1001,
+        "expected": true,
+        "differences": 4,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T23:16:21.552Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722241572,
+      "ram": 8992,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:17:21.572Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722301611,
+      "ram": 8999,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:18:21.611Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722361643,
+      "ram": 9005,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:19:21.643Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722421689,
+      "ram": 8971,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:20:21.689Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722481722,
+      "ram": 9023,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:21:21.722Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722541769,
+      "ram": 9018,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:22:21.769Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722601813,
+      "ram": 9012,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:23:21.813Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722661856,
+      "ram": 9011,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:24:21.856Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722721899,
+      "ram": 9018,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:25:21.899Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722781939,
+      "ram": 9019,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:26:21.939Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722841985,
+      "ram": 9019,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:27:21.985Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722902034,
+      "ram": 9004,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:28:22.034Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797722962074,
+      "ram": 9009,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:29:22.074Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723022115,
+      "ram": 9012,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:30:22.115Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797723078895,
+      "ram": 9013,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:31:18.895Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797723080458,
+      "ram": 9003,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:31:20.458Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797723080463,
+      "ram": 9003,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:31:20.463Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797723080465,
+      "ram": 9003,
+      "left": 0,
+      "reason": "",
+      "index": 21,
+      "finding": null,
+      "utc": "2026-12-19T23:31:20.465Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797723081553,
+      "ram": 8943,
+      "left": 0,
+      "reason": "",
+      "index": 21,
+      "finding": {
+        "name": "last-four-digits",
+        "coverage": "gap",
+        "witness": 10000,
+        "expected": true,
+        "differences": 3,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T23:31:21.553Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723141573,
+      "ram": 9012,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:32:21.573Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723201616,
+      "ram": 8997,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:33:21.616Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723261653,
+      "ram": 9014,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:34:21.653Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723321702,
+      "ram": 8980,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:35:21.702Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723381746,
+      "ram": 9049,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:36:21.746Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723441783,
+      "ram": 9029,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:37:21.783Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723501828,
+      "ram": 9021,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:38:21.828Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723561840,
+      "ram": 9021,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:39:21.840Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723621928,
+      "ram": 9008,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:40:21.928Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723681965,
+      "ram": 9017,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:41:21.965Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723742010,
+      "ram": 9018,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:42:22.010Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723802049,
+      "ram": 8990,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:43:22.049Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723862088,
+      "ram": 9001,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:44:22.088Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797723922140,
+      "ram": 9011,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:45:22.140Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797723978902,
+      "ram": 9015,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:46:18.902Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797723980556,
+      "ram": 9008,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:46:20.556Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797723980561,
+      "ram": 9008,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:46:20.561Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797723980563,
+      "ram": 9008,
+      "left": 0,
+      "reason": "",
+      "index": 22,
+      "finding": null,
+      "utc": "2026-12-19T23:46:20.563Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797723981599,
+      "ram": 8953,
+      "left": 0,
+      "reason": "",
+      "index": 22,
+      "finding": {
+        "name": "zero-remainder",
+        "coverage": "boundary",
+        "witness": 1000,
+        "expected": true,
+        "differences": 5,
+        "inputs": 24
+      },
+      "utc": "2026-12-19T23:46:21.599Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724041613,
+      "ram": 8981,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:47:21.613Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724101661,
+      "ram": 8987,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:48:21.661Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724161698,
+      "ram": 9000,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:49:21.698Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724221742,
+      "ram": 8959,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:50:21.742Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724281782,
+      "ram": 9045,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:51:21.782Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724341830,
+      "ram": 9019,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:52:21.830Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724401865,
+      "ram": 8958,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:53:21.865Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724461899,
+      "ram": 8983,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:54:21.899Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724521938,
+      "ram": 8988,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:55:21.938Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724581975,
+      "ram": 8994,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:56:21.975Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724642024,
+      "ram": 8995,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:57:22.024Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724702064,
+      "ram": 8989,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:58:22.064Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724762112,
+      "ram": 8991,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-19T23:59:22.112Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724822148,
+      "ram": 8993,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:00:22.148Z"
+    },
+    {
+      "type": "QUEUED",
+      "time": 1797724878906,
+      "ram": 8994,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:01:18.906Z"
+    },
+    {
+      "type": "INSPECT",
+      "time": 1797724880518,
+      "ram": 8985,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:01:20.518Z"
+    },
+    {
+      "type": "UNCHANGED",
+      "time": 1797724880523,
+      "ram": 8985,
+      "left": 0,
+      "reason": "Lab already handled, no new inference",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:01:20.523Z"
+    },
+    {
+      "type": "PROBE_START",
+      "time": 1797724880524,
+      "ram": 8985,
+      "left": 0,
+      "reason": "",
+      "index": 23,
+      "finding": null,
+      "utc": "2026-12-20T00:01:20.524Z"
+    },
+    {
+      "type": "PROBE_RESULT",
+      "time": 1797724881597,
+      "ram": 8933,
+      "left": 0,
+      "reason": "",
+      "index": 23,
+      "finding": {
+        "name": "unsafe-bit-shift",
+        "coverage": "gap",
+        "witness": 1073741824,
+        "expected": true,
+        "differences": 4,
+        "inputs": 24
+      },
+      "utc": "2026-12-20T00:01:21.597Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797724941612,
+      "ram": 8983,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:02:21.612Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725001658,
+      "ram": 8990,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:03:21.658Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725061698,
+      "ram": 8990,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:04:21.698Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725124492,
+      "ram": 8997,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:05:24.492Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725184537,
+      "ram": 9063,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:06:24.537Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725244572,
+      "ram": 9047,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:07:24.572Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725304615,
+      "ram": 9026,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:08:24.615Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725364654,
+      "ram": 9025,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:09:24.654Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725424691,
+      "ram": 9023,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:10:24.691Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725484726,
+      "ram": 9021,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:11:24.726Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725544769,
+      "ram": 9022,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:12:24.769Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725604808,
+      "ram": 9001,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:13:24.808Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725664842,
+      "ram": 9004,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:14:24.842Z"
+    },
+    {
+      "type": "HEARTBEAT",
+      "time": 1797725724888,
+      "ram": 9011,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:15:24.888Z"
+    },
+    {
+      "type": "END",
+      "time": 1797725778701,
+      "ram": 9004,
+      "left": 0,
+      "reason": "",
+      "index": null,
+      "finding": null,
+      "utc": "2026-12-20T00:16:18.701Z"
+    }
+  ],
+  "steps": [
+    {
+      "step": "baseline-original",
+      "status": "PASS",
+      "ms": 796,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "step": "baseline-fixed",
+      "status": "PASS",
+      "ms": 735,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "step": "original",
+      "status": "EXPECTED_ASSERTION_FAILURE",
+      "ms": 903,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "step": "fixed-1",
+      "status": "PASS",
+      "ms": 743,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "step": "fixed-2",
+      "status": "PASS",
+      "ms": 728,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "step": "fixed-3",
+      "status": "PASS",
+      "ms": 718,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "step": "suite",
+      "status": "PASS",
+      "ms": 788,
+      "actual": null,
+      "expected": null
+    }
+  ],
+  "activity": [
+    {
+      "name": "Regression Lab",
+      "status": "INSPECTED",
+      "time": 1797704181082,
+      "ms": null
+    },
+    {
+      "name": "worker preflight",
+      "status": "READY",
+      "time": 1797704190703,
+      "ms": null
+    },
+    {
+      "name": "Scout",
+      "status": "VALIDATED",
+      "time": 1797704204509,
+      "ms": 13723
+    },
+    {
+      "name": "Engineer",
+      "status": "RECEIVED",
+      "time": 1797704415387,
+      "ms": 205791
+    },
+    {
+      "name": "artifact",
+      "status": "VALIDATED",
+      "time": 1797704415486,
+      "ms": null
+    },
+    {
+      "name": "baseline-original",
+      "status": "PASS",
+      "time": 1797704416549,
+      "ms": 796
+    },
+    {
+      "name": "baseline-fixed",
+      "status": "PASS",
+      "time": 1797704417292,
+      "ms": 735
+    },
+    {
+      "name": "original",
+      "status": "EXPECTED_ASSERTION_FAILURE",
+      "time": 1797704418199,
+      "ms": 903
+    },
+    {
+      "name": "fixed-1",
+      "status": "PASS",
+      "time": 1797704418949,
+      "ms": 743
+    },
+    {
+      "name": "fixed-2",
+      "status": "PASS",
+      "time": 1797704419683,
+      "ms": 728
+    },
+    {
+      "name": "fixed-3",
+      "status": "PASS",
+      "time": 1797704420407,
+      "ms": 718
+    },
+    {
+      "name": "suite",
+      "status": "PASS",
+      "time": 1797704421201,
+      "ms": 788
+    },
+    {
+      "name": "verdict",
+      "status": "LOCAL_PROOF_VERIFIED",
+      "time": 1797704421220,
+      "ms": 241305
+    }
+  ],
+  "hash": "ae0119bc8f275e5fa31ac9bf82f40606d9bfbfb19e540d325301138c1b5d805a",
+  "at": 1797725778701,
+  "passed": true,
+  "code": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { qualifiesForDiscount } from '../src/discount.js';\n\ntest('exactly threshold qualifies', () => assert.strictEqual(qualifiesForDiscount(1000), true));",
+  "testHash": "b579a250658bb6a9fb4f66baca18f1813637045473ded5c4c387c80dc6fe3a7e",
+  "patchHash": "4f9bf3cf1b4a66704be3dcfd356459dccc625c00af8595d6bf5c88adccddbc96",
+  "before": "f21571bb6f9d3ac1dc6dd1122ed7d57f045bafdd",
+  "after": "842e9e6575079e4063eee3381ca4fb370d8cfd16",
+  "reason": "Tests exercise 999 and 1001 but not equality at 1000.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "invocation": "subagent_168af95a-e2c2-4615-89b9-e2a1c7c82b88",
+  "image": "sha256:9f6d5975c7dca860947d3915877f85607946403fc55349f39b4bc3688448bb6e",
+  "traces": [
+    {
+      "trace": "trace_809a1cfb-99d9-43eb-b7bf-6aaaffcf2520",
+      "run": "run_44eb6cd5-fe41-44ea-991a-c2c2218b93de",
+      "ms": 13723
+    },
+    {
+      "trace": "trace_830b73d9-26b4-4ab2-9591-ba1610cb40f8",
+      "run": "run_848637c4-4c46-47ce-b33a-5b59c9da81c7",
+      "ms": 205791
+    },
+    {
+      "trace": "trace_1d606525-ebd2-4848-b671-387d82c1f981",
+      "run": "run_73ef6c0b-89b1-4bcc-be30-9e8ff464d77b",
+      "ms": null
+    }
+  ]
+}

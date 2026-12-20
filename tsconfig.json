@@ -14,6 +14,7 @@
   },
   "include": [
     "src/**/*.ts",
+    "dashboard/server.ts",
     "tests/**/*.ts",
     "tools.ts",
     "skills.ts",

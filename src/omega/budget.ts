@@ -23,11 +23,14 @@ function phaseRoot() {
   throw new Blocked('Original Phase 2B.2 ledger missing or unsafe; review required');
 }
 
-export function budget(root = phaseRoot(), reviewedHash?: string) {
+export function budget(root = phaseRoot(), reviewedHash?: string, limit = phaseLimit) {
+  if (!Number.isInteger(limit) || limit < 1 || limit > phaseLimit || (reviewedHash && limit !== phaseLimit)) {
+    throw new Blocked('Invalid inference limit');
+  }
   function used(generationJob?: string) {
     if (!lstatSync(root).isDirectory()) throw new Blocked('Unsafe budget directory');
     const entries = readdirSync(root).sort();
-    if (entries.length > phaseLimit || entries.some((name, i) => name !== `request-${i + 1}.json` ||
+    if (entries.length > limit || entries.some((name, i) => name !== `request-${i + 1}.json` ||
         !lstatSync(join(root, name)).isFile())) throw new Blocked('Invalid inference ledger; review required');
     const reviewed = generationJob && reviewedHash ?
       engineerEvidence(join(root, '..', 'live'), generationJob, phaseLimit - entries.length, reviewedHash) : undefined;
@@ -39,7 +42,7 @@ export function budget(root = phaseRoot(), reviewedHash?: string) {
       let prior;
       try { prior = JSON.parse(readFileSync(path, 'utf8')); } catch { throw new Blocked('Incomplete reservation'); }
       if (!['scout', 'local-smoke', 'tirion'].includes(prior?.purpose) || !prior.jobId || prior.attempt !== index + 1 ||
-          prior.remaining !== phaseLimit - prior.attempt) throw new Blocked('Invalid reservation');
+          prior.remaining !== limit - prior.attempt) throw new Blocked('Invalid reservation');
       if (prior.purpose === 'tirion' && prior.jobId === generationJob && !reviewed?.failed.includes(index + 1)) {
         throw new Blocked('Generation already reserved');
       }
@@ -47,15 +50,15 @@ export function budget(root = phaseRoot(), reviewedHash?: string) {
     return entries.length;
   }
   return {
-    remaining: () => phaseLimit - used(),
+    remaining: () => limit - used(),
     reserve(purpose: Purpose, jobId: string, freeBytes = freemem(), uniqueGeneration = false) {
       const required = uniqueGeneration ? 6 : 3;
       if (!Number.isSafeInteger(freeBytes) || freeBytes < required * 1024 ** 3) throw new Blocked(`Less than ${required} GiB free before model dispatch`);
       if (uniqueGeneration && (!jobId || purpose !== 'tirion')) throw new Blocked('Invalid generation reservation');
       // Check prior jobs and derive the exclusive filename from the SAME snapshot.
       const attempt = used(uniqueGeneration ? jobId : undefined) + 1;
-      if (attempt > phaseLimit) throw new Blocked('Phase 2B.2 inference budget exhausted');
-      const slot = { purpose, jobId, timestamp: new Date().toISOString(), attempt, remaining: phaseLimit - attempt, freeBytes };
+      if (attempt > limit) throw new Blocked('Inference budget exhausted');
+      const slot = { purpose, jobId, timestamp: new Date().toISOString(), attempt, remaining: limit - attempt, freeBytes };
       try {
         writeFileSync(join(root, `request-${attempt}.json`), JSON.stringify(slot), { flag: 'wx', mode: 0o600, flush: true });
       } catch {

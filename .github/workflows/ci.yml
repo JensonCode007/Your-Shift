@@ -21,6 +21,14 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
+      - name: Read-only dashboard and submitted log
+        run: |
+          node --check dashboard/app.js
+          node --experimental-strip-types dashboard/server.ts &
+          viewer=$!
+          trap 'kill "$viewer"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:4317/api/shift > /dev/null
+          node --test dashboard/viewer.test.mjs
       - name: Tests and coverage
         run: |
           mkdir -p coverage
@@ -45,4 +53,5 @@ jobs:
         run: |
           docker pull node@sha256:9f6d5975c7dca860947d3915877f85607946403fc55349f39b4bc3688448bb6e
           npm run test:docker
+          npm run test:campaign
           npm run test:recovery

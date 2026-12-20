@@ -87,7 +87,7 @@ jobs:
             -Dsonar.organization=${{ steps.stage.outputs.organization }}
             -Dsonar.scm.revision=${{ steps.stage.outputs.revision }}
             -Dsonar.branch.name=${{ matrix.target == 'lab' && 'master' || 'main' }}
-            -Dsonar.sources=${{ matrix.target == 'product' && 'src,worker,scripts' || 'src' }}
+            -Dsonar.sources=${{ matrix.target == 'product' && 'src,worker,scripts,dashboard' || 'src' }}
             -Dsonar.tests=tests
             ${{ matrix.target == 'product' && '-Dsonar.javascript.lcov.reportPaths=coverage/lcov.info' || '' }}
       - run: npm run sonar:gate

@@ -3,7 +3,7 @@ import { lstatSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 // Only for trusted, fixed diagnostic commands. Never return stderr or process errors.
-export function probe(command: 'git' | 'docker' | 'tirion', args: string[]): string | undefined {
+export function probe(command: 'git' | 'docker' | 'tirion' | 'powercfg', args: string[]): string | undefined {
   const env: NodeJS.ProcessEnv = {};
   for (const key of ['PATH', 'SystemRoot', 'HOME', 'USERPROFILE', 'LOCALAPPDATA', 'APPDATA', 'TEMP', 'TMP']) {
     env[key] = process.env[key];
@@ -18,7 +18,7 @@ export function probe(command: 'git' | 'docker' | 'tirion', args: string[]): str
   }
 }
 
-export function runRoot(kind: 'rehearsal' | 'phase-2b2' | 'live' | 'recovery' | 'sonar') {
+export function runRoot(kind: 'rehearsal' | 'phase-2b2' | 'live' | 'recovery' | 'sonar' | 'shifts') {
   let root = process.cwd();
   for (const name of ['runs', kind]) {
     root = resolve(root, name);

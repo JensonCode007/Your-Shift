@@ -2,9 +2,19 @@
 
 Three Omega agents for regression testing: Scout assesses a fix, Engineer delegates test generation exclusively to Tirion, and Verifier independently evaluates the evidence. [Architecture and milestones](docs/ARCHITECTURE.md).
 
-**Scope** — Only the disposable Regression Lab is supported. The live proof uses local Qwen via Ollama and an isolated Tirion worker. Recovery reuses one recorded output. The CI workflow makes no new inference requests. The generated Omega starter checks are separate from the three-agent proof. No scheduler or six-hour result is claimed yet.
+**What happens at exactly 1000?** The existing tests checked 999 and 1001. Both passed even when a customer at the threshold lost the discount. Tirion generated a test for the missing case. In fresh Docker containers it failed on the original code, passed three times on the fix, then passed with the existing suite.
 
-Tirion was the primary development agent. ChatGPT and Codex assisted with troubleshooting, recovery, testing and CI. The runtime uses Future AGI Omega, Docker, Git and Node.js. See the [Night Shift checklist](docs/NIGHT-SHIFT.md) for evidence and remaining work.
+![Completed six-hour run in the local evidence viewer](docs/overnight.png)
+
+## Inspect the overnight run
+
+Run `npm run dashboard` with Node 22.18+ and open [the local viewer](http://127.0.0.1:4317). A fresh checkout displays the saved shift without Docker, an API key or a model download. Open **Evidence** to see the test and both revisions. Open **Activity** to inspect the timing.
+
+The [reviewed log](runs/public/shift.json) contains 459 timestamped events and the proof results. [The morning report](runs/public/report.md) lists the 24 fault checks. The shift ran from 18:16:18 UTC on December 19 to 00:16:18 UTC on December 20, 2026. Two local model requests produced one regression proof near the start. The scheduler spread deterministic checks across the six hours with idle time between them. The added input detected three additional synthetic faults. Twelve require other inputs.
+
+**Scope** — Only the disposable Regression Lab is supported. Live generation uses local Qwen via Ollama and an isolated Tirion worker. The [recovery drill](#phase-2c-crash-recovery) reuses a recorded handoff and runs real Docker checks. CI makes no new inference requests. The generated Omega starter checks are separate from the three-agent proof.
+
+Tirion was the primary development agent. ChatGPT and Codex assisted with troubleshooting, recovery, testing, scheduling, the dashboard and CI. The runtime uses Future AGI Omega, Docker, Git and Node.js. See the [Night Shift checklist](docs/NIGHT-SHIFT.md) and [SonarQube project](https://sonarcloud.io/dashboard?id=JensonCode007_Your-Shift).
 
 ## Local checks
 

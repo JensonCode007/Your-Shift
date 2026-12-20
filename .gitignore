@@ -10,7 +10,11 @@ dist/
 !.env.example
 .tirion/
 coverage/
-runs/
+runs/*
+!runs/public/
+runs/public/*
+!runs/public/report.md
+!runs/public/shift.json
 config/repositories.json
 config/policies.json
 *.log

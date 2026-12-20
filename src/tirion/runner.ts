@@ -83,13 +83,19 @@ function requireImage(digest: string) {
 
 // Metadata only: no worker or model is started here. Repeat the pin check at dispatch.
 export function readyForScout(ledger: Ledger, digest: string, engineerOnly = false) {
-  const worker = requireImage(digest);
   if (ledger.remaining() < (engineerOnly ? 1 : 2)) throw new Blocked('Insufficient reservations for remaining roles');
+  const worker = inspectCapacity(digest);
+  if (freemem() < 6 * 1024 ** 3) throw new Blocked('Need 6 GiB available host RAM');
+  return worker;
+}
+
+export function inspectCapacity(digest: string) {
+  const worker = requireImage(digest);
   if (!dockerReadiness().imageId) throw new Blocked('Linux Docker or pinned verification image not ready');
   const info = probe('docker', ['info', '--format', '{{.Architecture}} {{.NCPU}} {{.MemTotal}}']);
   const capacity = info?.match(/^(?:x86_64|amd64) (\d+) (\d+)$/);
-  if (!capacity || Number(capacity[1]) < 2 || Number(capacity[2]) < 7 * 1024 ** 3 || freemem() < 6 * 1024 ** 3) {
-    throw new Blocked('Need amd64 Docker, two CPUs, 7 GiB engine RAM and 6 GiB available host RAM');
+  if (!capacity || Number(capacity[1]) < 2 || Number(capacity[2]) < 7 * 1024 ** 3) {
+    throw new Blocked('Need amd64 Docker, two CPUs and 7 GiB engine RAM');
   }
   return worker;
 }
