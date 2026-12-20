@@ -192,7 +192,7 @@ async function refresh(){
  }finally{busy=false;if(selected&&selected!==d?.m.id&&d)setTimeout(refresh,0)}
 }
 $('#refresh').innerHTML=icon('refresh');$('#refresh').onclick=refresh;
-$('#runs').onchange=e=>{selected=e.target.value;filter='All';refresh()};
+$('#runs').onchange=e=>{selected=e.target.value;filter='All';void refresh()};
 $('#close').onclick=()=>$('dialog').close();
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
@@ -205,6 +205,6 @@ document.addEventListener('click',e=>{
  }
 });
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
-setInterval(tick,1000);setInterval(()=>{if(!document.hidden)refresh()},15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-refresh();
+setInterval(tick,1000);setInterval(()=>{if(!document.hidden)void refresh()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
+void refresh();

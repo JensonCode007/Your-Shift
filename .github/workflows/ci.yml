@@ -21,25 +21,13 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
-      - name: Read-only dashboard and submitted log
-        run: |
-          node --check dashboard/app.js
-          node --experimental-strip-types dashboard/server.ts &
-          viewer=$!
-          trap 'kill "$viewer"' EXIT
-          curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:4317/api/shift > /dev/null
-          node --test dashboard/viewer.test.mjs
+      - run: node --check dashboard/app.js
       - name: Tests and coverage
         run: |
           mkdir -p coverage
-          node --import tsx --test --experimental-test-coverage --test-coverage-include='src/**/*.ts' \
+          node --import tsx --test --experimental-test-coverage --test-coverage-include='src/**/*.ts' --test-coverage-include='dashboard/*' \
             --test-reporter=spec --test-reporter-destination=stdout \
             --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/*.test.ts tests/*.test.mjs
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: coverage
-          path: coverage/lcov.info
-          if-no-files-found: error
       - name: Omega offline checks
         env:
           OMEGA_HOME: ${{ runner.temp }}/omega-checks
@@ -55,3 +43,17 @@ jobs:
           npm run test:docker
           npm run test:campaign
           npm run test:recovery
+      - name: Recorded CLI end-to-end coverage
+        run: |
+          node --import tsx --test --experimental-test-coverage --test-coverage-include='src/**/*.ts' \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=lcov --test-reporter-destination=coverage/smoke.info tests/shift.integration.mjs
+          node --import tsx --test --experimental-test-coverage --test-coverage-include='dashboard/*' \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=lcov --test-reporter-destination=coverage/viewer.info dashboard/viewer.test.mjs
+          cat coverage/smoke.info coverage/viewer.info >> coverage/lcov.info
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          if-no-files-found: error

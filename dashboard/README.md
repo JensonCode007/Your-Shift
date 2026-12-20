@@ -14,8 +14,8 @@ Open [Your Shift](http://127.0.0.1:4317). The viewer runs independently of the s
 
 The server binds only to IPv4 loopback. It reads local files on demand and offers no control endpoints. The browser refreshes every 15 seconds while visible. The server checks the event hash chain, final log hash when present and verified live test bytes. These are consistency checks within a trusted workspace, not independent attestations. Do not expose this port via a tunnel or proxy.
 
-With the viewer running and evidence present, run the local checks from the repository root
+The tests start an isolated viewer on a free loopback port. Run the local checks from the repository root
 
-    node --test dashboard/viewer.test.mjs
+    node --import tsx --test dashboard/viewer.test.mjs tests/browser.test.mjs
     node --check dashboard/app.js
     node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext dashboard/server.ts

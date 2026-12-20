@@ -80,16 +80,19 @@ export function snapshot(id:string){
     invocation:text(gen.invocationId),image:text(role('docker').imageId),
     traces:[scout,engineer,verifier].map(r=>({trace:text(r.traceId),run:text(r.runId),ms:num(r.durationMs)}))};
 }
-const port=4317,host='127.0.0.1:'+port;
 const assets=new Map([['/',['index.html','text/html']],['/style.css',['style.css','text/css']],['/app.js',['app.js','text/javascript']],['/night.svg',['night.svg','image/svg+xml']]]);
-if(process.argv[1]===fileURLToPath(import.meta.url)){
-  createServer((req,res)=>{
+export function start(port=4317){
+  return createServer((req,res)=>{
+    const host='127.0.0.1:'+req.socket.localPort;
     res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'");
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Cache-Control','no-store');
     res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('Cross-Origin-Resource-Policy','same-origin');
-    if(req.method!=='GET'||req.headers.host!==host || (req.headers.origin && req.headers.origin!=='http://'+host) ||
+    const origin=req.headers.origin;
+    const source=origin && URL.canParse(origin) ? new URL(origin) : null;
+    const foreign=origin!==undefined && (!source || source.protocol!=='http:' || source.host!==host || source.origin!==origin);
+    if(req.method!=='GET'||req.headers.host!==host || foreign ||
        req.headers['sec-fetch-site']==='cross-site')return res.writeHead(403).end();
     try {
       const url=req.url||'';
@@ -101,5 +104,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       }
       res.writeHead(404).end();
     }catch{res.writeHead(503).end('Evidence unavailable');}
-  }).listen(port,'127.0.0.1',()=>console.log('Your Shift  http://'+host));
+  }).listen(port,'127.0.0.1');
+}
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  start().once('listening',()=>console.log('Your Shift listening on 127.0.0.1:4317'));
 }

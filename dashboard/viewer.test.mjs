@@ -1,10 +1,18 @@
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {request} from 'node:http';
 
+import {start} from './server.ts';
+import {once} from 'node:events';
+
+const server=start(0);
+after(()=>server.close());
+await once(server,'listening');
+const {port}=server.address();
+
 function get(path,method='GET',headers={}){
   return new Promise((resolve,reject)=>{
-    const req=request({host:'127.0.0.1',port:4317,path,method,headers,timeout:5000},res=>{
+    const req=request({host:'127.0.0.1',port,path,method,headers,timeout:5000},res=>{
       let body='';
       res.setEncoding('utf8');
       res.on('data',part=>body+=part);
@@ -17,6 +25,7 @@ function get(path,method='GET',headers={}){
 }
 
 test('only local same-origin GET requests can read evidence',async()=>{
+  assert.equal((await get('/','GET',{Origin:'http://127.0.0.1:'+port})).status,200);
   for(const method of ['PUT','POST','DELETE','PATCH']){
     assert.equal((await get('/api/shift',method)).status,403);
   }
