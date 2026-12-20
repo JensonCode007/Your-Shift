@@ -4,6 +4,14 @@ Three Omega agents for regression testing: Scout assesses a fix, Engineer delega
 
 **What happens at exactly 1000?** The existing tests checked 999 and 1001. Both passed even when a customer at the threshold lost the discount. Tirion generated a test for the missing case. In fresh Docker containers it failed on the original code, passed three times on the fix, then passed with the existing suite.
 
+## Quickstart for judges
+
+1. With Git and Node.js 22.18+ installed, run `git clone https://github.com/JensonCode007/Your-Shift.git`.
+2. Run `cd Your-Shift`, then `npm run dashboard` (PowerShell users can use `npm.cmd`).
+3. Open [127.0.0.1:4317](http://127.0.0.1:4317). The saved run needs no install, Docker, model or API key.
+4. Select **Evidence** for the failing and passing test, then **Activity** for the [six-hour log](runs/public/shift.json). Read the [morning report](runs/public/report.md).
+5. In a second terminal, follow the [pull-the-plug drill](#phase-2c-crash-recovery) to stop and resume a real worker.
+
 ![Completed six-hour run in the local evidence viewer](docs/overnight.png)
 
 ## Inspect the overnight run
@@ -15,6 +23,12 @@ The [reviewed log](runs/public/shift.json) contains 459 timestamped events and t
 **Scope** — Only the disposable Regression Lab is supported. Live generation uses local Qwen via Ollama and an isolated Tirion worker. The [recovery drill](#phase-2c-crash-recovery) reuses a recorded handoff and runs real Docker checks. CI makes no new inference requests. The generated Omega starter checks are separate from the three-agent proof.
 
 Tirion was the primary development agent. ChatGPT and Codex assisted with troubleshooting, recovery, testing, scheduling, the dashboard and CI. The runtime uses Future AGI Omega, Docker, Git and Node.js. See the [Night Shift checklist](docs/NIGHT-SHIFT.md) and [SonarQube project](https://sonarcloud.io/dashboard?id=JensonCode007_Your-Shift).
+
+## How a team could use this
+
+Consider a checkout team that reviews pricing fixes each morning. Its first pilot could take one approved change to a pure function and ask whether any existing test fails on the parent revision. A reviewer would get the missing example, both test results and the remaining gaps before deciding what to merge.
+
+**To adapt the prototype**, replace the [fixed lab snapshots](src/proof/lab.ts) with read-only exports of an allowlisted parent and fix. Define the team's input contract, permitted test path, offline dependencies and test command. Replace the discount-specific [Scout checks](src/omega/regression-scout.ts) and [faults](src/proof/campaign.ts) with domain-specific ones. Reject unsupported changes and ambiguous results. Keep the isolated worker, identical test bytes on both revisions, checkpoint journal and human review. The current demo handles one fixture and has no production repository access.
 
 ## Local checks
 
@@ -83,19 +97,42 @@ Set the variables named in `.env.example` in the launching environment, not in G
 
 The local doctor checks configuration presence only. The [Sonar workflow](.github/workflows/sonar.yml) runs on manual dispatch from main or an explicitly marked main commit containing `[scan-both]`. It sends source to SonarCloud. Protect main and the sonar environment. Configure a fresh `SONAR_TOKEN` secret with analysis and project read access. The organization and product key are fixed for this repo. Override `SONAR_LAB_PROJECT_KEY` if needed. Disable automatic analysis before running CI scans.
 
-Run `npm run test:sonar` for offline gate tests and `npm run sonar:prepare` to reconstruct the separate lab commit locally. The workflow checks the trusted checkout, lab parent, patch, test hash, compute task, analysis revision, freshness and exact analysis gate. Only an OK lab result backed by the Docker proof qualifies for human review. The workflow never approves or merges. Inspect the sanitized receipt artifact on GitHub Actions. Current lab issues are advisory and may be unavailable. A product scan cannot qualify the lab patch.
+Run `npm run test:sonar` for offline gate tests and `npm run sonar:prepare` to reconstruct the separate lab commit locally. The workflow checks the trusted checkout, lab parent, patch, test hash, compute task, analysis revision, freshness and exact analysis gate. Only an OK lab result backed by the Docker proof qualifies for human review. The workflow never approves or merges. Inspect the sanitized receipt artifact on GitHub Actions. Missing lab issue data blocks review. See [Omega review of SonarQube results](#omega-review-of-sonarqube-results). A product scan cannot qualify the lab patch.
 
 ## Phase 2C crash recovery
 
-Run `npm run demo:prepare` to check the recorded Regression Lab handoff and the cached Linux Node image. Run `npm run test:recovery` for the automated demonstration. It kills a child process at two different boundaries, starts a fresh verifier for each, then resumes each completed job again to check idempotence. The test compares the local inference ledger before and after. Docker Desktop must be running with the pinned image already present.
+This separate drill stops a worker process. Leave the computer and Docker running. From the repository root, with Git, Node.js 22.18+ and Docker running Linux containers, prepare once (use `npm.cmd` for npm in PowerShell if needed).
 
-For a manual drill, run the following in PowerShell in the project directory.
+```sh
+npm ci --ignore-scripts
+docker pull node@sha256:9f6d5975c7dca860947d3915877f85607946403fc55349f39b4bc3688448bb6e
+npm run demo:prepare
+```
+
+**If preparation fails**, run `docker version`, check that the server is Linux and confirm the exact image above is cached. Rerun `npm run demo:prepare` and look for `"ready":true`.
+
+**For the automated drill**, run `npm run test:recovery`. It kills a child process at two different boundaries, starts a fresh verifier for each, then resumes each completed job again to check idempotence. The test compares the local inference ledger before and after.
+
+**For the manual drill**, choose one shell. When the JSON shows `"point":"generation"`, copy the 64-character `id`, press Ctrl+C and wait for the worker to exit. Run the remaining commands with that same ID. Expect `journal-replay` and `LOCAL_PROOF_VERIFIED`.
+
+macOS or Linux (bash or zsh)
+
+```sh
+npm run demo:run -- --pause-after generation
+# After Ctrl+C, paste the saved id between the quotes.
+job='PASTE_ID_HERE'
+npm run demo:resume -- --job "$job"
+npm run demo:inspect -- --job "$job"
+```
+
+Windows PowerShell
 
 ```powershell
 npm.cmd run demo:run -- --pause-after generation
-# Copy the printed id, then press Ctrl+C and wait for the process to exit.
-npm.cmd run demo:resume -- --job <id>
-npm.cmd run demo:inspect -- --job <id>
+# After Ctrl+C, paste the saved id between the quotes.
+$job = 'PASTE_ID_HERE'
+npm.cmd run demo:resume -- --job $job
+npm.cmd run demo:inspect -- --job $job
 ```
 
 The printed id identifies this drill under `runs/recovery/`. The report also includes the stable source job, effect, invocation, test and patch identifiers. The input in `examples/recorded-generation.json` is an exact recorded handoff from the previously successful isolated Tirion run. A pinned digest limits replay to this reviewed example. The demo never starts a generation worker or requests inference. It runs the real Omega Verifier against fresh offline Docker copies of both revisions. A successful report requires the expected assertion failure on the original, three passes on the fix and a passing suite after both baselines pass.

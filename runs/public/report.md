@@ -11,6 +11,14 @@
 
 [Open the timestamped log](shift.json) · [Inspect the dashboard](../../docs/overnight.png) · [Run it locally](../../README.md#inspect-the-overnight-run)
 
+## Why the shift was quiet between checks
+
+The expensive part finished at 18:20:21 UTC. Scout and Engineer used two local requests, and Verifier checked the result. Repeating generation against the same fix would spend more memory and make comparisons harder. Instead, Omega scheduled 24 inspections at 15-minute intervals. The runner recorded 23 unchanged follow-ups and evaluated a different synthetic fault each cycle. This cadence exercised unattended scheduling and kept the test constant. The fault checks could also run in a short batch.
+
+To audit the [log](shift.json), count the 24 distinct `PROBE_RESULT` entries separately from the 336 heartbeats. The last probe completed at 00:01:21 UTC. The scheduler waited between checks and through the final interval. There were no pause, resume or gap events.
+
+**Timing note.** The [runner](../../src/omega/shift.ts) measures from the manifest's `m.start` (19 Dec 18:16:18.688 UTC) to `END` (20 Dec 00:16:18.701 UTC), a span of 21,600.013 seconds. It wrote the first `START` event 41 ms after initialization, so the event-only span is 21,599.972 seconds.
+
 ## What changed overnight
 
 Scout noticed the existing examples skipped equality. Engineer asked an isolated Tirion worker to write this assertion.
