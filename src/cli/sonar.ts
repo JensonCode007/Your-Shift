@@ -59,10 +59,18 @@ async function main() {
   const scan = { project, revision, taskId, startedAt:prior.startedAt };
   try {
     const result = await gate(scan,cloud(env.SONAR_TOKEN ?? ''),lab);
-    const outcome = !result.passed ? 'BLOCKED' : lab ? 'ELIGIBLE_FOR_HUMAN_REVIEW' : 'PRODUCT_GATE_PASSED';
-    save({ ...identity, ...result, outcome, approved:false });
-    console.log(outcome);
-    if (!result.passed) process.exitCode = 1;
+    delete env.SONAR_TOKEN;
+    const { reviewScan } = await import('../omega/sonar-review.js');
+    const review = await reviewScan(result);
+    save({ ...identity, ...result, ...review });
+    const summary = ['## Omega Verifier · '+identity.target, '',
+      'SonarQube gate **'+result.status+'** · '+review.action+' · '+review.outcome,
+      '', 'Revision `'+revision+'` · Trace `'+review.traceId+'`',
+      ...result.failed.map((name:string)=>'- Failed metric `'+name+'`'),
+      ...(result.findings ?? []).map(f=>'- '+f.severity+' · '+f.rule+' · src/discount.js line '+f.line), ''].join('\n');
+    console.log(summary);
+    if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY,summary);
+    if (review.outcome === 'BLOCKED') process.exitCode = 1;
   } catch (error) {
     save({ ...identity, ...scan, outcome:'BLOCKED', reason:error instanceof GateError ? error.message : 'API_UNAVAILABLE' });
     throw error;

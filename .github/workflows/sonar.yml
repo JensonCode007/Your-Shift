@@ -90,8 +90,10 @@ jobs:
             -Dsonar.sources=${{ matrix.target == 'product' && 'src,worker,scripts,dashboard' || 'src' }}
             -Dsonar.tests=tests
             ${{ matrix.target == 'product' && '-Dsonar.javascript.lcov.reportPaths=coverage/lcov.info' || '' }}
-      - run: npm run sonar:gate
+      - name: Omega Verifier reviews the SonarQube analysis
+        run: npm run sonar:gate
         env:
+          OMEGA_HOME: ${{ runner.temp }}/omega-sonar
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

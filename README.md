@@ -105,3 +105,7 @@ The printed id identifies this drill under `runs/recovery/`. The report also inc
 - `started` pauses before output capture. Resume blocks for review because the outcome is unknown.
 
 Evidence includes the intent, one sealed test, Omega journal, recovery owner, per-step results and final report. The original worker must be gone before another process claims recovery. A second interruption during verification requires manual review of the existing owner and evidence. The files provide consistency checks within a trusted local workspace. They are not signed attestations. Arbitrary live jobs, unattended scheduling, Sonar analysis and publication remain outside this drill.
+
+## Omega review of SonarQube results
+
+After the overnight experiment we added a deterministic, tool-free Omega Verifier turn to each CI scan. It consumes the revision-checked gate and bounded Regression Lab findings. Failed metrics block the job. Missing or incomplete lab issue data and critical or blocker findings in `src/discount.js` also block review. Other flagged lines go to a human with rule and line references. The Actions summary and receipt include the decision and trace ID. No model calls are needed. These scans run separately from the saved overnight shift. GitHub branch protection is a separate administrative control.

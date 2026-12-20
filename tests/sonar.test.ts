@@ -90,3 +90,10 @@ test('API rejects redirects, unauthenticated access and arbitrary endpoints', as
   await assert.rejects(gate(scan,read,true),/SONAR_HTTP_403/);
   await assert.rejects(read('https://example.org',{}),/INVALID_ENDPOINT/);
 });
+
+test('partial issue pages and malformed relevant findings block review', async () => {
+  for (const response of [{issues:[],paging:{total:101}}, {issues:[{component:'lab:src/discount.js'}]}]) {
+    const receipt = await gate(scan,mock({'api/issues/search':response}),true);
+    assert.equal(receipt.findings,null);
+  }
+});

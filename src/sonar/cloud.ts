@@ -56,11 +56,13 @@ async function latest(read: ReadApi, scan: Scan, analysisId: string, branch: str
 // Issue search is current-project data. Keep only bounded metadata and never
 // send issue descriptions, paths from other components or server prose to Scout.
 export async function scoutFindings(read: ReadApi, project: string) {
-  const { issues } = await read('api/issues/search', { componentKeys: project, branch: 'master', resolved: 'false', ps: '100' });
-  requireValue(Array.isArray(issues), 'INVALID_FINDINGS');
-  return issues.filter(i => i?.component === project + ':src/discount.js' &&
+  const { issues, paging } = await read('api/issues/search', { componentKeys: project, branch: 'master', resolved: 'false', ps: '100' });
+  requireValue(Array.isArray(issues) && (paging?.total ?? issues.length) === issues.length, 'INVALID_FINDINGS');
+  const relevant = issues.filter(i => i?.component === project + ':src/discount.js');
+  requireValue(relevant.length <= 20 && relevant.every(i =>
     typeof i.rule === 'string' && key.test(i.rule) && Number.isSafeInteger(i.line) && i.line > 0 &&
-    ['INFO','MINOR','MAJOR','CRITICAL','BLOCKER'].includes(i.severity)).slice(0,20)
+    ['INFO','MINOR','MAJOR','CRITICAL','BLOCKER'].includes(i.severity)), 'INCOMPLETE_FINDINGS');
+  return relevant
     .map(i => ({ file:'src/discount.js', line:i.line, rule:i.rule, severity:i.severity }));
 }
 

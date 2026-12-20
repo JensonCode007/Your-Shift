@@ -1,20 +1,39 @@
-# Regression Lab shift live-QivHcQ
+# Morning report · The customer at 1000
 
-Live schedule with 2 of 2 local requests reserved.
+**One regression test is ready for human review.** Both existing examples passed while a customer spending exactly 1000 lost the discount. The new test catches that mistake.
 
-Overall result **PASS**
+| Shift live-QivHcQ | Result |
+| --- | --- |
+| 19 Dec 2026 18:16 UTC → 20 Dec 00:16 UTC | 6 hours continuous · 459 events |
+| Scout → Engineer → Verifier | 2 local Qwen requests · 1 Tirion test · 7 Docker checks |
+| Deliberate faults caught | 9 of 24 before → 12 of 24 after |
+| Still undetected | 12 of 24 · see the proposed checks below |
 
-Started 2026-12-19T18:16:18.688Z · elapsed 21600 seconds
+[Open the timestamped log](shift.json) · [Inspect the dashboard](../../docs/overnight.png) · [Run it locally](../../README.md#inspect-the-overnight-run)
 
-Proof VERIFIED · continuous six-hour window yes
+## What changed overnight
 
-## Fault checks
+Scout noticed the existing examples skipped equality. Engineer asked an isolated Tirion worker to write this assertion.
 
-24 of 24 complete. Missing indices none.
+```js
+assert.strictEqual(qualifiesForDiscount(1000), true)
+```
 
-Existing inputs detect 9 faults. Input 1000 adds 3. The remaining 12 observed faults need other inputs.
+Verifier saw both baselines pass. The same test failed on the original, passed on three fresh copies of the fix and passed with the suite. The scheduler checked one deliberate fault every 15 minutes. The added example caught an exclusive comparison, a truncated boundary and a zero-remainder error.
 
-Review suggested inputs against the accepted subtotal domain before adding tests.
+## What still needs a decision
+
+**Start with 999.50.** If fractional subtotals are valid, rounding before comparison can grant a discount too early. The three current examples all miss that mistake.
+
+| Ask the product owner | Candidate inputs | What to test |
+| --- | --- | --- |
+| Do we accept cents or finer precision? | 999.50, 999.01, 999.999, 999.99999, 1000.01 | Compare before rounding and check precision loss |
+| Can the subtotal be zero or negative? | 0, −1000 | Check default values and refunds |
+| Is there a maximum subtotal? | 10000, 1073741824, 2147483648, 4294967296 | Check caps, digit truncation and integer overflow |
+
+These are simulated faults in Regression Lab. Confirm the allowed input range before turning examples into requirements. No patch was merged by the agents.
+
+## All 24 fault checks
 
 | Fault | Detected by | Example subtotal | Expected eligibility |
 | --- | --- | ---: | --- |
@@ -43,4 +62,4 @@ Review suggested inputs against the accepted subtotal domain before adding tests
 | zero-remainder | boundary | 1000 | true |
 | unsafe-bit-shift | additional input needed | 1073741824 | true |
 
-See report.json and events.jsonl for evidence. Human review required.
+[Return to the saved evidence](shift.json) · Human review required.
