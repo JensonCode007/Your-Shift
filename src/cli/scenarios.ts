@@ -1,6 +1,6 @@
-import {checkScenario, scenarioCount} from '../proof/scenarios.js';
+import {checkScenario, extendedCount} from '../proof/scenarios.js';
 
-const results = Array.from({length:scenarioCount}, (_,i) => checkScenario(i));
+const results = Array.from({length:extendedCount}, (_,i) => checkScenario(i));
 console.table(results.map(({name,setting,parameter,samples,verified}) => ({
   name, setting, parameter, ...samples[1], verified
 })));

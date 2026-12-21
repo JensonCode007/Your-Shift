@@ -13,6 +13,7 @@ Use a separate Windows PowerShell window at the repository root. Keep Docker Des
 | `npm.cmd run shift:rehearse` | Run the short live proof and four offline probes. Each invocation authorizes up to two new local model requests. |
 | `npm.cmd run shift:status -- ID` | Read saved progress from a second terminal using the printed ID. |
 | `npm.cmd run shift:start` | Explicit live launch. Requires Windows AC sleep set to Never. Each new run has its own two-request cap for Scout and Engineer. |
+| `npm.cmd run shift:extended` | Eight-hour live launch under the same safeguards. Schedules 32 discount probes and 32 separate deterministic examples. |
 | `npm.cmd run shift:resume -- ID` | Continue an interrupted run with its original deadline and ledger. A resumed run cannot qualify as continuous. |
 
 Live mode checks the fixed lab every 15 minutes and records a heartbeat every minute between inspections. Available memory below 6,272 MiB postpones initial dispatch with increasing delays up to 15 minutes. A blocked preflight gets at most three retries before any operation claim or reservation. After that boundary, an ambiguous request or memory failure needs review. The runner never silently repeats inference. Keep the terminal open. Ctrl+C requests a pause.
@@ -25,7 +26,15 @@ Each of the 24 live intervals checks a different deliberate change to the discou
 
 The report separates faults detectable at the existing inputs (999 and 1001), those additionally detectable at the boundary (1000), and gaps that need other examples. These are input comparisons on synthetic faults. Only the separate regression proof executes the Tirion test against the buggy and fixed revisions. Negative, fractional and extreme values are exploratory until a human confirms the product's valid subtotal range.
 
-Run `npm.cmd run test:campaign` to exercise all 24 probes consecutively without waiting six hours. The short smoke run samples the first four. Neither qualifies as an unattended shift.
+Run `npm.cmd run test:campaign` to exercise all 32 probes consecutively. The short smoke run samples the first four. Neither qualifies as an unattended shift.
+
+### Extended shift
+
+The eight-hour mode has its own version 2 manifest. It preserves the 15-minute interval and two-request limit. The first 24 probes match the six-hour campaign. The last eight explore rounding, thresholds, upper bounds and exceptional values. Across 32 inspections the runner compares 768 pairs of discount outputs. Separate hand-written fixtures check pagination, access expiry, half refunds and February length at three adjacent inputs each.
+
+The morning report ranks follow-up inputs by the number of previously undetected fault models each would distinguish. Each round selects the input with the most remaining matches, breaks ties by input order, then removes those faults from consideration. This greedy ranking is a review aid. It does not establish a minimum test suite or decide which amounts are valid. Only the independent proof runs the Tirion-generated test against the original and fixed revisions.
+
+Expect idle time between inspections. Each cycle rechecks the lab and exercises the Docker verifier. Check the model requests, fault checks and fixture results separately from the heartbeats.
 
 Read `runs/shifts/ID/report.md` for the summary and examples. In `report.json`, `outcome` describes the proof alone. The overall `passed` flag requires a verified proof and all planned probes. Live mode also requires an uninterrupted window. An interrupted probe stays missing, and an interrupted shift can be resumed only for diagnosis. Keep prior evidence from older versions separate.
 

@@ -21,7 +21,7 @@ const has=t=>d.events.some(e=>e.type===t);
 const count=t=>d.events.filter(e=>e.type===t).length;
 const ended=()=>has('END');
 const now=()=>d.at+Date.now()-received;
-const planned=()=>d.m.mode==='live'?24:4;
+const planned=()=>d.m.mode==='live'?(d.m.deadline-d.m.start===28800000?32:24):4;
 const findings=()=>d.events.filter(e=>e.type==='PROBE_RESULT'&&e.finding).map(e=>e.finding);
 function state(){
  if(ended())return d.passed===true?['Passed','green']:d.passed===false?['Incomplete','amber']:['Ended',''];
@@ -138,16 +138,24 @@ function modal(k){
  }else if(k.startsWith('fault')){
  const i=Number(k.slice(5)),e=d.events.findLast(e=>e.index===i),f=e?.finding;
  title='Fault check '+(i+1);
+ const sample=e?.scenario;
  body=f?row('Fault model',f.name)+row('Observed',time(e.time))+row('Detected by',({gap:'Additional input needed',baseline:'Existing inputs',boundary:'Boundary test'})[f.coverage])+row('Example subtotal',f.witness)+row('Expected eligibility',String(f.expected))+row('Different outputs',f.differences+' / '+f.inputs)+'<p>Each check compares a deliberate change with the fixed rule. A gap means the tested examples missed this simulated fault.</p>':'<p>'+esc(e?pretty(e.type):'Scheduled. No result yet.')+'</p>';
+ if(sample)body+='<h3>Separate deterministic example</h3>'+row('Rule',sample.name)+row('Input',sample.input)+
+   row('Original → fixed',sample.before+' → '+sample.after)+row('Expected',sample.expected)+
+   row('Boundary and both controls',sample.verified?'Passed':'Check results');
  }else if(k==='checks'){
  title='Fault coverage';body='<p>Select a check for the input that exposed the difference. The existing inputs are 999 and 1001. The generated test covers 1000.</p>'+checks()+'<div class="divider">'+findings().map(f=>row(f.name,f.coverage+' · '+f.witness)).join('')+'</div>';
  }else if(k==='recovery'){
  title='Checkpoints & recovery';
- body=row('Last saved event',last()?time(last().time):'—')+row('Heartbeats',count('HEARTBEAT'))+row('Deferrals',count('DEFER'))+row('Clock gaps',count('GAP'))+row('Pauses / resumes',count('PAUSE')+' / '+count('RESUME'))+row('Proof dispatches',count('DISPATCH'))+row('Log SHA-256',d.hash)+'<p>Resuming an interrupted trial preserves its history and disqualifies it from the continuous six-hour result.</p>';
+ body=row('Last saved event',last()?time(last().time):'—')+row('Heartbeats',count('HEARTBEAT'))+row('Deferrals',count('DEFER'))+row('Clock gaps',count('GAP'))+row('Pauses / resumes',count('PAUSE')+' / '+count('RESUME'))+row('Proof dispatches',count('DISPATCH'))+row('Log SHA-256',d.hash)+'<p>Resuming an interrupted trial preserves its history and disqualifies it from a continuous run.</p>';
  }else{
  title='Morning report';
  const gaps=findings().filter(f=>f.coverage==='gap');
  body=tag(ended()?state()[0]:'Interim report',ended()?state()[1]:'purple')+row('Shift',d.m.id)+row('Window',stamp(d.m.start)+' → '+stamp(ended()?last().time:d.m.deadline))+row('Regression proof',d.events.findLast(e=>['VERIFIED','BLOCKED','REJECTED'].includes(e.type))?.type||'Pending')+row('Fault checks',findings().length+' / '+planned())+row('Coverage gaps',gaps.length)+row('Suggested inputs',[...new Set(gaps.map(f=>f.witness))].join(', ')||'None yet')+row('Review','Required')+'<p>Local summary only. Check the log and review suggested inputs before sharing.</p><button class="btn" id="save">'+icon('down')+' Download summary</button>';
+ }
+ if(k==='report' && d.proposals?.length){
+   body+='<h3>What to test next</h3><p>Each row counts faults missed by the current tests and all suggestions above it. Confirm which subtotals are valid first.</p>'+
+     d.proposals.map(p=>row(p.input+' → '+p.expected,p.count+' additional '+(p.count===1?'fault':'faults'))).join('');
  }
  $('dialog').dataset.view=k;
  $('#title').textContent=title;$('#detail').innerHTML=body;
@@ -175,7 +183,7 @@ async function refresh(){
  d=data;received=Date.now();failed=false;selected=d.m.id;
  const select=$('#runs');
  if(select.options.length!==d.runs.length||select.value!==selected){
- select.replaceChildren(...d.runs.map(r=>new Option(r.id,r.id)));select.value=selected;
+ select.replaceChildren(...d.runs.map(r=>new Option(r.mode==='live'?((r.deadline-r.start)/3600000)+'h · '+r.id:r.id,r.id)));select.value=selected;
  }
  $('#notice').hidden=true;$('#sync').textContent=d.archive?'Saved run':'Synced '+time(d.at);
  if(changed){

@@ -7,15 +7,15 @@ import { createShift, liveMs, lock, minMemory, openShift, type Actions } from '.
 import { budget } from '../src/omega/budget.js';
 import { evaluate } from '../src/proof/campaign.js';
 
-function setup(t: TestContext) {
+function setup(t: TestContext, extended=false) {
   const root = realpathSync.native(mkdtempSync(join(tmpdir(),'shift-clock-')));
   t.after(()=>rmSync(root,{recursive:true}));
   const start = Date.now();
-  const id = createShift('live',start,root);
+  const id = createShift('live',start,root,extended);
   const clock = { now:start,memory:minMemory,calls:0 };
   const actions: Actions = {
     probe:async index=>({index,name:'exclusive',coverage:'gap',witness:0,expected:false,
-      differences:1,inputs:24,expressionHash:'simulation',receiptHash:'simulation'}),
+      witnesses:[0],differences:1,inputs:24,expressionHash:'simulation',receiptHash:'simulation'}),
     now:()=>clock.now,memory:()=>clock.memory,inspect:()=>'lab',
     async work(dir,mode) {
       clock.calls++;
@@ -48,6 +48,24 @@ test('live rehearsal uses two independent slots and stops after four probes',asy
   assert.equal(result.remaining,0);
   assert.equal(result.continuousWindow,false);
   assert.equal(result.campaign.completed,4);
+  assert.equal(clock.calls,1);
+});
+
+test('eight hours must complete 32 distinct pairs and cannot finish at six hours',async t=>{
+  const {clock,shift,signal,start,open} = setup(t,true);
+  for(let i=0;i<480;i++){
+    if(i===360) assert.equal(shift.status().continuousWindow,false);
+    const delay=await shift.tick(signal);
+    assert.equal(delay,60000);
+    clock.now+=delay;
+  }
+  assert.equal(clock.now,start+28800000);
+  assert.equal(await shift.tick(signal),undefined);
+  const result=shift.finish();
+  assert.equal(result.passed,true);
+  assert.equal(result.campaign.completed,32);
+  assert.equal(result.campaign.scenarios.length,32);
+  assert.equal(open().status().logHash,result.logHash);
   assert.equal(clock.calls,1);
 });
 

@@ -24,10 +24,16 @@ const rules = [
 ];
 
 export const scenarioCount = rules.length * 8;
+export const extendedCount = scenarioCount + 8;
 
 export function checkScenario(index:number) {
-  if (!Number.isInteger(index) || index < 0 || index >= scenarioCount) throw new RangeError('Invalid scenario index');
-  const rule = rules[index % rules.length];
+  if (!Number.isInteger(index) || index < 0 || index >= extendedCount) throw new RangeError('Invalid scenario index');
+  const rule = index < scenarioCount ? rules[index % rules.length] : {
+    name:'February length', parameter:'month',
+    original:(year:number) => year % 4 === 0 ? 29 : 28,
+    fixed:(year:number) => new Date(Date.UTC(year,2,0)).getUTCDate(),
+    example:() => ({parameter:2,input:[1700,1800,1900,2100,2200,2300,2500,2600][index-scenarioCount],expected:[28,28,28]})
+  };
   const {parameter,input,expected} = rule.example(1 + Math.floor(index / rules.length));
   const samples = expected.map((want,i) => {
     const value = input + i - 1;

@@ -32,6 +32,14 @@ const faults = [
   ['last-four-digits','x % 10000 >= 1000'],
   ['zero-remainder','x >= 1000 && x % 1000 !== 0'],
   ['unsafe-bit-shift','(x << 1) >= 2000'],
+  ['cash-only','x >= 1000 && Number.isInteger(x * 10)'],
+  ['ten-percent-buffer','x >= 1100'],
+  ['single-voucher','x >= 1000 && x < 2000'],
+  ['rounded-hundreds','Math.round(x / 100) >= 10'],
+  ['leading-digit','x >= 1000 && String(x).startsWith("1")'],
+  ['maximum-excluded','x >= 1000 && x < Number.MAX_SAFE_INTEGER'],
+  ['five-cent-rounding','Math.round(x * 20) >= 20000'],
+  ['unit-discount','x >= 1000 || x === 1'],
 ] as const;
 export const campaignSize = faults.length;
 const inputs = [999,1001,1000,0,1,10,99,999.01,999.5,999.999,999.99999,1000.01,1000.5,
@@ -51,9 +59,26 @@ export function evaluate(index:number, stdout:string) {
   const baseline = misses.includes(999) || misses.includes(1001);
   const coverage = baseline ? 'baseline' : misses.includes(1000) ? 'boundary' : 'gap';
   return { index,name,coverage,witness:misses[0],expected:misses[0]>=1000,
-    differences:misses.length,inputs:inputs.length,expressionHash:sha256(expression),receiptHash:sha256(stdout) } as const;
+    witnesses:misses,differences:misses.length,inputs:inputs.length,expressionHash:sha256(expression),receiptHash:sha256(stdout) } as const;
 }
 export type Finding = ReturnType<typeof evaluate>;
+
+// Each proposed input must independently distinguish the fixed rule from the
+// listed surviving faults in the observed matrix. Input order breaks ties.
+export function nextTests(findings: Finding[]) {
+  let gaps = findings.filter(f => f.coverage === 'gap');
+  const plan = [];
+  while (gaps.length) {
+    const best = inputs.map(input => ({
+      input, expected:input >= 1000,
+      faults:gaps.filter(f=>f.witnesses.includes(input)).map(f=>f.name),
+    })).sort((a,b)=>b.faults.length-a.faults.length)[0];
+    if (!best.faults.length) break;
+    plan.push(best);
+    gaps = gaps.filter(f=>!best.faults.includes(f.name));
+  }
+  return plan;
+}
 
 export async function probeFault(index:number,signal:AbortSignal) {
   if (!Number.isInteger(index) || !faults[index]) throw new Error('Unknown fault');

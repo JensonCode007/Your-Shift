@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { budget } from './budget.js';
 import { runRoot } from '../security/probes.js';
 import { sha256 } from '../proof/inspect.js';
-import { campaignSize, type Finding } from '../proof/campaign.js';
+import { campaignSize, nextTests, type Finding } from '../proof/campaign.js';
 import { checkScenario } from '../proof/scenarios.js';
 
 export const liveMs = 6 * 3600000;
@@ -51,13 +51,14 @@ export function lock(root: string) {
   return () => db.close();
 }
 
-export function createShift(mode: Mode, now: number, root = runRoot('shifts')) {
+export function createShift(mode: Mode, now: number, root = runRoot('shifts'), extended = false) {
+  if (extended && mode !== 'live') throw new Error('Extended shifts require live mode');
   directory(root);
   const dir = mkdtempSync(join(root,mode + '-'));
   const id = basename(dir);
   mkdirSync(join(dir,'ledger'),{mode:0o700});
-  const manifest = { id, mode, start:now, deadline:now + profiles[mode].duration, model:'qwen3:4b',
-    limit:mode === 'smoke' ? 0 : 2, version:1 };
+  const manifest = { id, mode, start:now, deadline:now + (extended ? 8*3600000 : profiles[mode].duration), model:'qwen3:4b',
+    limit:mode === 'smoke' ? 0 : 2, version:extended ? 2 : 1 };
   for (const [name,content] of [['manifest.json', JSON.stringify(manifest)],['events.jsonl','']]) {
     writeFileSync(join(dir,name),content,{flag:'wx',mode:0o600,flush:true});
   }
@@ -77,11 +78,12 @@ export function openShift(id:string, actions: Actions, root = runRoot('shifts'))
   const raw = readFileSync(manifest,'utf8');
   const { mode, start, deadline, limit, ...rest } = JSON.parse(raw) as {
     mode:Mode; start:number; deadline:number; limit:number; id:string; model:string; version:number };
+  const extended = rest.version === 2 && mode === 'live';
   if (!['live','smoke','rehearsal'].includes(mode) || rest.id !== id || !id.startsWith(mode+'-') ||
-      rest.model !== 'qwen3:4b' || rest.version !== 1 || !Number.isSafeInteger(start) ||
-      deadline !== start + profiles[mode].duration || limit !== (mode === 'smoke' ? 0 : 2)) throw new Error('Invalid manifest');
+      rest.model !== 'qwen3:4b' || (!extended && rest.version !== 1) || !Number.isSafeInteger(start) ||
+      deadline !== start + (extended ? 8*3600000 : profiles[mode].duration) || limit !== (mode === 'smoke' ? 0 : 2)) throw new Error('Invalid manifest');
   const profile = profiles[mode];
-  const planned = mode === 'live' ? campaignSize : 4;
+  const planned = extended ? campaignSize : mode === 'live' ? 24 : 4;
   const entries: Event[] = [];
   let previous = sha256(raw);
   const text = readFileSync(log,'utf8');
@@ -130,12 +132,12 @@ export function openShift(id:string, actions: Actions, root = runRoot('shifts'))
     const gaps = findings.filter(f=>f.coverage==='gap');
     const missing = Array.from({length:planned},(_,i)=>i).filter(i=>!findings.some(f=>f.index===i));
     const scenarios = entries.flatMap(e=>e.type==='PROBE_RESULT' && e.scenario ? [e.scenario] : []);
-    const campaign = {planned, completed:findings.length, missing, scenarios,
-      complete:missing.length===0 && findings.length===planned,
+    const campaign = {planned, completed:findings.length, missing, scenarios, proposed:extended ? nextTests(findings) : [],
+      complete:missing.length===0 && findings.length===planned && (!extended || scenarios.length===planned),
       baseline:findings.filter(f=>f.coverage==='baseline').length,
       addedByBoundary:findings.filter(f=>f.coverage==='boundary').length,
       uncovered:gaps.length, recommendedInputs:[...new Set(gaps.map(f=>f.witness))],findings};
-    const continuousWindow = mode === 'live' && !!end && elapsedMs >= liveMs && !find('GAP','RESUME','PAUSE');
+    const continuousWindow = mode === 'live' && !!end && elapsedMs >= deadline-start && !find('GAP','RESUME','PAUSE');
     const passed = !!end && result?.type==='VERIFIED' && campaign.complete &&
       (mode==='smoke' || (remaining()===0 && (mode==='live' ? continuousWindow : !find('GAP','RESUME','PAUSE'))));
     return { id,mode,passed,start:new Date(start).toISOString(),deadline:new Date(deadline).toISOString(),
@@ -156,7 +158,7 @@ export function openShift(id:string, actions: Actions, root = runRoot('shifts'))
           (limit-result.remaining) + ' of ' + limit + ' local requests reserved.',
       '', 'Overall result **' + (result.passed ? 'PASS' : 'INCOMPLETE OR FAILED') + '**',
       '', 'Started ' + result.start + ' · elapsed ' + Math.round(result.elapsedMs/1000) + ' seconds',
-      '', 'Proof ' + result.outcome + ' · continuous six-hour window ' + (result.continuousWindow ? 'yes' : 'no'),
+      '', 'Proof ' + result.outcome + ' · continuous scheduled window ' + (result.continuousWindow ? 'yes' : 'no'),
       '', '## Fault checks', '',
       c.completed + ' of ' + c.planned + ' complete. Missing indices ' + (c.missing.join(', ') || 'none') + '.',
       '', 'Existing inputs detect ' + c.baseline + ' faults. Input 1000 adds ' + c.addedByBoundary +
@@ -166,6 +168,9 @@ export function openShift(id:string, actions: Actions, root = runRoot('shifts'))
       '| --- | --- | ---: | --- |',
       ...c.findings.map(f=>'| '+f.name+' | '+(f.coverage==='gap'?'additional input needed':f.coverage)+
         ' | '+f.witness+' | '+f.expected+' |'),
+      ...(extended ? ['', '## Recommended tests in order of additional faults detected', '',
+        'These suggestions come from the observed input matrix. Confirm the valid money range before adding tests.', '',
+        ...c.proposed.map(p=>'- '+p.input+' → '+p.expected+' covers '+p.faults.join(', '))] : []),
       '', '## Separate deterministic fixtures', '',
       'Each row checks two neighboring controls and one regression. These fixtures use no model requests.', '',
       '| Fixture | Setting | Input | Original | Fixed | Expected |',

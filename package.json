@@ -27,6 +27,7 @@
     "shift:smoke": "node --import tsx src/cli/shift.ts smoke",
     "shift:rehearse": "node --import tsx src/cli/shift.ts rehearsal",
     "shift:start": "node --import tsx src/cli/shift.ts live",
+    "shift:extended": "node --import tsx src/cli/shift.ts extended",
     "shift:resume": "node --import tsx src/cli/shift.ts resume",
     "shift:status": "node --import tsx src/cli/shift.ts status",
     "sonar:prepare": "tsx src/cli/sonar.ts prepare",

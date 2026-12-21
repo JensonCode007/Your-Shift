@@ -52,7 +52,11 @@ export function snapshot(id:string){
     if(e.sequence!==i+1 || e.previous!==hash || !Number.isFinite(Date.parse(e.timestamp)))throw Error('Log mismatch');
     hash=sha(line);
     const f=e.finding;
+    const sample=e.scenario?.samples?.[1];
+    const scalar=(v:unknown)=>typeof v==='boolean'?v:num(v);
     return {type:text(e.type),time:Date.parse(e.timestamp),ram:num(e.availableMiB),left:num(e.remaining),
+      scenario:sample?{name:text(e.scenario.name,40),input:num(sample.value),before:scalar(sample.before),
+        after:scalar(sample.after),expected:scalar(sample.want),verified:e.scenario.verified===true}:null,
       reason:text(e.reason,200),index:num(e.index),finding:f?{name:text(f.name),coverage:text(f.coverage),
         witness:num(f.witness),expected:f.expected===true,differences:num(f.differences),inputs:num(f.inputs)}:null};
   });
@@ -74,6 +78,8 @@ export function snapshot(id:string){
     actual:typeof s.assertion?.actual==='boolean'?s.assertion.actual:null,expected:typeof s.assertion?.expected==='boolean'?s.assertion.expected:null}));
   const activity=(report.events??[]).slice(0,50).map((e:any)=>({name:text(e.component),status:text(e.status),time:Date.parse(e.timestamp),ms:num(e.durationMs)}));
   return {runs,m,events,steps,activity,hash,at:Date.now(),passed:typeof final.passed==='boolean'?final.passed:null,
+    proposals:(final.campaign?.proposed??[]).slice(0,24).map((p:any)=>({
+      input:num(p.input),expected:p.expected===true,count:p.faults.length})),
     code:code&&artifact.testContentHash===sha(code)?code:'',testHash:text(artifact.testContentHash||verifier.testContentHash),
     patchHash:text(artifact.patchHash),before:text(candidate.buggySha),after:text(candidate.fixedSha),
     reason:text(scout.analysis?.justification,240),provider:text(gen.provider),model:text(gen.model??scout.model),
