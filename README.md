@@ -13,7 +13,9 @@ The [`feature` branch](https://github.com/JensonCode007/Your-Shift/tree/feature)
 
 ## Quickstart for judges
 
-**New on feature** · [Eight-hour morning report](runs/public/extended.md) · [611 timestamped events](runs/public/extended.json). The follow-up run repeated the live Tirion proof, tested 32 synthetic faults and identified six inputs for human review. The original six-hour submission is unchanged.
+**We also completed an eight-hour unattended test** on December 22, 2026, after the original six-hour run. Tirion generated a fresh regression test. Omega then checked 32 synthetic faults at 15-minute intervals and ranked six follow-up inputs for human review. The runner recorded no gaps or restarts.
+
+[Eight-hour morning report](runs/public/extended.md) · [611 timestamped events](runs/public/extended.json) · [Dashboard screenshot](docs/extended.png)
 
 1. With Git and Node.js 22.18+ installed, run `git clone --branch feature https://github.com/JensonCode007/Your-Shift.git`.
 2. Run `cd Your-Shift`, then `npm run dashboard` (PowerShell users can use `npm.cmd`).
@@ -23,7 +25,18 @@ The [`feature` branch](https://github.com/JensonCode007/Your-Shift/tree/feature)
 
 **Optional reference.** Once you’ve tried the steps above, you can stop here. [Local checks](#local-checks) and the sections that follow cover setup, diagnostics and implementation details.
 
+### Eight-hour follow-up · December 22
+
+![Eight-hour dashboard showing a passed shift, three agent handoffs and 32 of 32 fault checks completed](docs/extended.png)
+
+The local dashboard shows the status recorded during the shift. The [SonarQube PR check](https://github.com/JensonCode007/Your-Shift/pull/2/checks) runs separately on GitHub after publication.
+
+<details>
+<summary>Original six-hour dashboard · December 19–20</summary>
+
 ![Completed six-hour run in the local evidence viewer](docs/overnight.png)
+
+</details>
 
 ## Inspect the overnight run
 

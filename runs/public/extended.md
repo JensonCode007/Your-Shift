@@ -11,7 +11,7 @@
 | Separate fixtures | 32 hand-written examples, each with one boundary case and two controls |
 | Decision | Local proof passed. Human review required. |
 
-[Inspect the timestamped log](extended.json) · [Open the dashboard locally](../../README.md#quickstart-for-judges) · [Compare the original six-hour run](report.md)
+[Inspect the timestamped log](extended.json) · [View the dashboard screenshot](../../docs/extended.png) · [Open the dashboard locally](../../README.md#quickstart-for-judges) · [Compare the original six-hour run](report.md)
 
 ## What changed
 
