@@ -57,7 +57,6 @@ jobs:
           name: coverage
           path: coverage/lcov.info
           if-no-files-found: error
-
   pr-sonar:
     name: ${{ github.event_name == 'pull_request' && 'SonarQube PR gate' || 'PR scan not applicable' }}
     if: always() && github.event_name == 'pull_request' && github.base_ref == 'main'
