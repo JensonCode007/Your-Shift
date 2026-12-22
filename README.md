@@ -13,10 +13,12 @@ The [`feature` branch](https://github.com/JensonCode007/Your-Shift/tree/feature)
 
 ## Quickstart for judges
 
+**New on feature** · [Eight-hour morning report](runs/public/extended.md) · [611 timestamped events](runs/public/extended.json). The follow-up run repeated the live Tirion proof, tested 32 synthetic faults and identified six inputs for human review. The original six-hour submission is unchanged.
+
 1. With Git and Node.js 22.18+ installed, run `git clone --branch feature https://github.com/JensonCode007/Your-Shift.git`.
 2. Run `cd Your-Shift`, then `npm run dashboard` (PowerShell users can use `npm.cmd`).
 3. Open [127.0.0.1:4317](http://127.0.0.1:4317). Viewing the saved run needs no npm install, Docker, model or API key.
-4. Select **Evidence** for the failing and passing test, then **Activity** for the [six-hour log](runs/public/shift.json). Read the [morning report](runs/public/report.md).
+4. Use the run selector to switch between **8h** and **6h**. Select **Evidence** for the failing and passing test and **Activity** for the timeline. The original [six-hour log](runs/public/shift.json) and [morning report](runs/public/report.md) remain available.
 5. **Recovery drill (requires Docker).** In a second terminal, follow the [pull-the-plug instructions](#phase-2c-crash-recovery) to install dependencies and pull the pinned Node image. Stop a worker and resume the same job in a new process. The drill reuses a recorded Tirion handoff and runs real Docker checks.
 
 **Optional reference.** Once you’ve tried the steps above, you can stop here. [Local checks](#local-checks) and the sections that follow cover setup, diagnostics and implementation details.

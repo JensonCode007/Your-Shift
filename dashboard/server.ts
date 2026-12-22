@@ -35,15 +35,22 @@ function list(){
 }
 export function snapshot(id:string){
   const runs=list();
-  if(!runs.some(r=>r.mode==='live')){
-    const raw=read(join(here,'..','runs','public','shift.json'),1048576);
-    if(sha(raw.replaceAll('\r\n','\n'))!=='f4159d1db2f72208a63760062b6d911ee89125cf03d2522dd415f27002bb5130')throw Error('Unverified archive');
+  const archives=new Map();
+  for(const [name,digest] of [
+    ['extended.json','6977e594a91ce62cff3f0bf00579b3b6d3d2d93043990d811913227ca3c58f39'],
+    ['shift.json','f4159d1db2f72208a63760062b6d911ee89125cf03d2522dd415f27002bb5130']
+  ]){
+    const raw=read(join(here,'..','runs','public',name),1048576);
+    if(sha(raw.replaceAll('\r\n','\n'))!==digest)throw Error('Unverified archive');
     const archive=JSON.parse(raw);
-    runs.push(archive.m);
-    if(!id||id===archive.m.id)return {...archive,runs,archive:true};
+    if(!runs.some(r=>r.id===archive.m.id)){
+      runs.push(archive.m);
+      archives.set(archive.m.id,archive);
+    }
   }
   const m=id?runs.find(x=>x.id===id):runs.find(x=>x.mode==='live')??runs[0];
   if(!m)throw Error('Missing shift');
+  if(archives.has(m.id))return {...archives.get(m.id),runs,archive:true};
   const root=join(shifts,m.id);
   const raw=read(join(root,'events.jsonl'),4194304);
   let hash=sha(read(join(root,'manifest.json')));
