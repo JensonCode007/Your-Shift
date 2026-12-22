@@ -2,6 +2,10 @@
 
 Three Omega agents for regression testing: Scout assesses a fix, Engineer delegates test generation exclusively to Tirion, and Verifier independently evaluates the evidence. [Architecture and milestones](docs/ARCHITECTURE.md).
 
+**Eight-hour follow-up.** After the original six-hour run, we completed another unattended shift on December 21–22, 2026 (UTC). Scheduled Docker checks exercised 32 simulated faults with 24 inputs each. Adding Tirion’s test at exactly 1000 raised detection from **11 to 14 of 32**. The log records 611 events, including 448 heartbeats, with no gaps or restarts.
+
+[Morning report](https://github.com/JensonCode007/Your-Shift/blob/997a3e62ceea55c54b67650669ddd69ec2188b63/runs/public/extended.md) · [Timestamped log](https://github.com/JensonCode007/Your-Shift/blob/997a3e62ceea55c54b67650669ddd69ec2188b63/runs/public/extended.json) · [Dashboard screenshot](https://github.com/JensonCode007/Your-Shift/blob/997a3e62ceea55c54b67650669ddd69ec2188b63/docs/extended.png) · [Explore the feature branch](https://github.com/JensonCode007/Your-Shift/tree/feature)
+
 **What happens at exactly 1000?** The existing tests checked 999 and 1001. Both passed even when a customer at the threshold lost the discount. Tirion generated a test for the missing case. In fresh Docker containers it failed on the original code, passed three times on the fix, then passed with the existing suite.
 
 ## Quickstart for judges
