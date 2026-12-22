@@ -16,6 +16,8 @@ test('dashboard renders the archived shift, filters events and handles stale dat
   t.mock.method(globalThis,'setInterval',(fn,ms)=>timers.set(ms,fn));
   window.scrollTo = ()=>{};
   const dialog = el('dialog');
+  assert.equal(dialog.getAttribute('aria-labelledby'),'title');
+  assert.equal(el('#title').textContent.trim(),'Shift details');
   dialog.showModal = ()=>{dialog.open=true};
   dialog.close = ()=>{dialog.open=false};
   const archive = JSON.parse(readFileSync('runs/public/shift.json','utf8'));
