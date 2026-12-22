@@ -35,15 +35,22 @@ function list(){
 }
 export function snapshot(id:string){
   const runs=list();
-  if(!runs.some(r=>r.mode==='live')){
-    const raw=read(join(here,'..','runs','public','shift.json'),1048576);
-    if(sha(raw.replaceAll('\r\n','\n'))!=='f4159d1db2f72208a63760062b6d911ee89125cf03d2522dd415f27002bb5130')throw Error('Unverified archive');
+  const archives=new Map();
+  for(const [name,digest] of [
+    ['extended.json','6977e594a91ce62cff3f0bf00579b3b6d3d2d93043990d811913227ca3c58f39'],
+    ['shift.json','f4159d1db2f72208a63760062b6d911ee89125cf03d2522dd415f27002bb5130']
+  ]){
+    const raw=read(join(here,'..','runs','public',name),1048576);
+    if(sha(raw.replaceAll('\r\n','\n'))!==digest)throw Error('Unverified archive');
     const archive=JSON.parse(raw);
-    runs.push(archive.m);
-    if(!id||id===archive.m.id)return {...archive,runs,archive:true};
+    if(!runs.some(r=>r.id===archive.m.id)){
+      runs.push(archive.m);
+      archives.set(archive.m.id,archive);
+    }
   }
   const m=id?runs.find(x=>x.id===id):runs.find(x=>x.mode==='live')??runs[0];
   if(!m)throw Error('Missing shift');
+  if(archives.has(m.id))return {...archives.get(m.id),runs,archive:true};
   const root=join(shifts,m.id);
   const raw=read(join(root,'events.jsonl'),4194304);
   let hash=sha(read(join(root,'manifest.json')));
@@ -52,7 +59,11 @@ export function snapshot(id:string){
     if(e.sequence!==i+1 || e.previous!==hash || !Number.isFinite(Date.parse(e.timestamp)))throw Error('Log mismatch');
     hash=sha(line);
     const f=e.finding;
+    const sample=e.scenario?.samples?.[1];
+    const scalar=(v:unknown)=>typeof v==='boolean'?v:num(v);
     return {type:text(e.type),time:Date.parse(e.timestamp),ram:num(e.availableMiB),left:num(e.remaining),
+      scenario:sample?{name:text(e.scenario.name,40),input:num(sample.value),before:scalar(sample.before),
+        after:scalar(sample.after),expected:scalar(sample.want),verified:e.scenario.verified===true}:null,
       reason:text(e.reason,200),index:num(e.index),finding:f?{name:text(f.name),coverage:text(f.coverage),
         witness:num(f.witness),expected:f.expected===true,differences:num(f.differences),inputs:num(f.inputs)}:null};
   });
@@ -74,6 +85,8 @@ export function snapshot(id:string){
     actual:typeof s.assertion?.actual==='boolean'?s.assertion.actual:null,expected:typeof s.assertion?.expected==='boolean'?s.assertion.expected:null}));
   const activity=(report.events??[]).slice(0,50).map((e:any)=>({name:text(e.component),status:text(e.status),time:Date.parse(e.timestamp),ms:num(e.durationMs)}));
   return {runs,m,events,steps,activity,hash,at:Date.now(),passed:typeof final.passed==='boolean'?final.passed:null,
+    proposals:(final.campaign?.proposed??[]).slice(0,24).map((p:any)=>({
+      input:num(p.input),expected:p.expected===true,count:p.faults.length})),
     code:code&&artifact.testContentHash===sha(code)?code:'',testHash:text(artifact.testContentHash||verifier.testContentHash),
     patchHash:text(artifact.patchHash),before:text(candidate.buggySha),after:text(candidate.fixedSha),
     reason:text(scout.analysis?.justification,240),provider:text(gen.provider),model:text(gen.model??scout.model),

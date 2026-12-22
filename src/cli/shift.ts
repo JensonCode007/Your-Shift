@@ -81,7 +81,7 @@ async function check() {
 }
 async function main() {
   const [cmd,arg,...extra] = process.argv.slice(2);
-  if (extra.length || !['status','resume','live','smoke','check','rehearsal'].includes(cmd) ||
+  if (extra.length || !['status','resume','live','extended','smoke','check','rehearsal'].includes(cmd) ||
       ['status','resume'].includes(cmd) !== !!arg) throw new Error('Invalid shift arguments');
   if (cmd === 'status') {
     console.log(JSON.stringify(openShift(arg,actions).status(),null,2));
@@ -90,10 +90,11 @@ async function main() {
   const release = lock(root);
   try {
     if (cmd === 'check') return await check();
-    if (cmd === 'live' && acSleepSeconds() !== 0) {
+    const live = cmd === 'live' || cmd === 'extended';
+    if (live && acSleepSeconds() !== 0) {
       throw new Error('Verify Windows AC sleep is set to Never before starting a new shift');
     }
-    const id = cmd === 'resume' ? arg : createShift(cmd === 'rehearsal' ? cmd : cmd === 'live' ? 'live' : 'smoke',Date.now());
+    const id = cmd === 'resume' ? arg : createShift(cmd === 'rehearsal' ? cmd : live ? 'live' : 'smoke',Date.now(),root,cmd==='extended');
     const shift = openShift(id,actions);
     console.log('Shift',id,'Evidence',relative(process.cwd(),shift.dir));
     const controller = new AbortController();

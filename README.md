@@ -4,17 +4,39 @@ Three Omega agents for regression testing: Scout assesses a fix, Engineer delega
 
 **What happens at exactly 1000?** The existing tests checked 999 and 1001. Both passed even when a customer at the threshold lost the discount. Tirion generated a test for the missing case. In fresh Docker containers it failed on the original code, passed three times on the fix, then passed with the existing suite.
 
+## Best-tier evidence for judges
+
+The [`feature` branch](https://github.com/JensonCode007/Your-Shift/tree/feature) demonstrates both Best-tier requirements for the Regression Lab. The [submitted version](https://github.com/JensonCode007/Your-Shift/tree/58246c1cc300b6229ed3eb3a72d239749ae11abe) and its six-hour run remain available separately.
+
+1. **Omega hands every agent-authored code change to Tirion.** The only permitted change is one regression test. Engineer delegates it to an isolated Tirion worker. Verifier runs the same test against both versions in Docker. [See the recorded handoff and results](runs/public/report.md).
+2. **SonarQube must pass before a merge to `main`.** Open the [feature pull request](https://github.com/JensonCode007/Your-Shift/pulls?q=is%3Apr+head%3Afeature) and select **Checks**. GitHub requires both `verify` and `SonarQube PR gate`, including for administrators. The [PR workflow](.github/workflows/ci.yml) waits for the product quality gate. The [separate lab review](#omega-review-of-sonarqube-results) evaluates the generated test. Agents cannot merge changes.
+
 ## Quickstart for judges
 
-1. With Git and Node.js 22.18+ installed, run `git clone https://github.com/JensonCode007/Your-Shift.git`.
+**We also completed an eight-hour unattended test** on December 22, 2026, after the original six-hour run. Tirion generated a fresh regression test. Omega then checked 32 synthetic faults at 15-minute intervals and ranked six follow-up inputs for human review. The runner recorded no gaps or restarts.
+
+[Eight-hour morning report](runs/public/extended.md) · [611 timestamped events](runs/public/extended.json) · [Dashboard screenshot](docs/extended.png)
+
+1. With Git and Node.js 22.18+ installed, run `git clone --branch feature https://github.com/JensonCode007/Your-Shift.git`.
 2. Run `cd Your-Shift`, then `npm run dashboard` (PowerShell users can use `npm.cmd`).
 3. Open [127.0.0.1:4317](http://127.0.0.1:4317). Viewing the saved run needs no npm install, Docker, model or API key.
-4. Select **Evidence** for the failing and passing test, then **Activity** for the [six-hour log](runs/public/shift.json). Read the [morning report](runs/public/report.md).
+4. Use the run selector to switch between **8h** and **6h**. Select **Evidence** for the failing and passing test and **Activity** for the timeline. The original [six-hour log](runs/public/shift.json) and [morning report](runs/public/report.md) remain available.
 5. **Recovery drill (requires Docker).** In a second terminal, follow the [pull-the-plug instructions](#phase-2c-crash-recovery) to install dependencies and pull the pinned Node image. Stop a worker and resume the same job in a new process. The drill reuses a recorded Tirion handoff and runs real Docker checks.
 
 **Optional reference.** Once you’ve tried the steps above, you can stop here. [Local checks](#local-checks) and the sections that follow cover setup, diagnostics and implementation details.
 
+### Eight-hour follow-up · December 22
+
+![Eight-hour dashboard showing a passed shift, three agent handoffs and 32 of 32 fault checks completed](docs/extended.png)
+
+The local dashboard shows the status recorded during the shift. The [SonarQube PR check](https://github.com/JensonCode007/Your-Shift/pull/2/checks) runs separately on GitHub after publication.
+
+<details>
+<summary>Original six-hour dashboard · December 19–20</summary>
+
 ![Completed six-hour run in the local evidence viewer](docs/overnight.png)
+
+</details>
 
 ## Inspect the overnight run
 
@@ -25,6 +47,19 @@ The [reviewed log](runs/public/shift.json) contains 459 timestamped events and t
 **Scope** — Only the disposable Regression Lab is supported. Live generation uses local Qwen via Ollama and an isolated Tirion worker. The [recovery drill](#phase-2c-crash-recovery) reuses a recorded handoff and runs real Docker checks. CI makes no new inference requests. The generated Omega starter checks are separate from the three-agent proof.
 
 Tirion was the primary development agent. ChatGPT and Codex assisted with troubleshooting, recovery, testing, scheduling, the dashboard and CI. The runtime uses Future AGI Omega, Docker, Git and Node.js. See the [Night Shift checklist](docs/NIGHT-SHIFT.md) and [SonarQube project](https://sonarcloud.io/dashboard?id=JensonCode007_Your-Shift).
+
+## Try four more regression examples
+
+On `feature`, run `npm ci --ignore-scripts` once and then `npm run scenarios`. The 32 examples run locally without Docker, model calls or credentials. Each compares the original and fixed logic at three adjacent inputs.
+
+| Rule | Failing example | Expected result |
+| --- | --- | --- |
+| Pagination | Five results with five per page | One page |
+| Access expiry | Access at the exact expiry second | Denied |
+| Half refund | Half of 201 cents, rounding half cents up | 101 cents |
+| Calendar | February 2100, a century year that is not divisible by 400 | 28 days |
+
+The [eight-hour option](docs/NIGHT-SHIFT.md#extended-shift) pairs each of 32 Docker fault checks with one deterministic example. The morning report ranks proposed inputs by how many additional faults they would catch. These are hand-written fixtures added after the [recorded six-hour shift](runs/public/report.md). Tirion generated the discount test alone.
 
 ## How a team could use this
 

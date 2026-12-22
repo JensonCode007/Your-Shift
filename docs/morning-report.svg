@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 947 346" font-family="Arial, sans-serif">
+ <title>Fault detection during the six-hour shift</title>
+ <desc>Existing tests caught nine faults. The test at 1000 caught three more, numbered 1, 12 and 23. Twelve faults still need other inputs.</desc>
+ <rect width="947" height="346" fill="#101b30" rx="18"/>
+ <g fill="#f3f7ff">
+  <text x="40" y="41" font-size="16" font-weight="bold" letter-spacing="2" fill="#60e6b5">YOUR SHIFT  /  REGRESSION LAB</text>
+  <text x="905" y="41" text-anchor="end" font-size="17">6 hours  ·  459 events</text>
+  <text x="40" y="86" font-size="33" font-weight="bold">One test caught three more faults</text>
+  <text x="40" y="115" font-size="18" fill="#c0cfe5">24 deliberate faults in inspection order</text>
+ </g>
+ <g fill="#101b30" text-anchor="middle" font-size="21" font-weight="bold">
+  <g transform="translate(40 136)"><rect width="62" height="49" rx="8" fill="#60e6b5"/><text x="31" y="32">01</text></g>
+  <g transform="translate(113 136)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">02</text></g>
+  <g transform="translate(186 136)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">03</text></g>
+  <g transform="translate(259 136)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">04</text></g>
+  <g transform="translate(332 136)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">05</text></g>
+  <g transform="translate(405 136)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">06</text></g>
+  <g transform="translate(478 136)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">07</text></g>
+  <g transform="translate(551 136)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">08</text></g>
+  <g transform="translate(624 136)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">09</text></g>
+  <g transform="translate(697 136)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">10</text></g>
+  <g transform="translate(770 136)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">11</text></g>
+  <g transform="translate(843 136)"><rect width="62" height="49" rx="8" fill="#60e6b5"/><text x="31" y="32">12</text></g>
+  <g transform="translate(40 197)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">13</text></g>
+  <g transform="translate(113 197)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">14</text></g>
+  <g transform="translate(186 197)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">15</text></g>
+  <g transform="translate(259 197)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">16</text></g>
+  <g transform="translate(332 197)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">17</text></g>
+  <g transform="translate(405 197)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">18</text></g>
+  <g transform="translate(478 197)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">19</text></g>
+  <g transform="translate(551 197)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">20</text></g>
+  <g transform="translate(624 197)"><rect width="62" height="49" rx="8" fill="#97bfff"/><text x="31" y="32">21</text></g>
+  <g transform="translate(697 197)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">22</text></g>
+  <g transform="translate(770 197)"><rect width="62" height="49" rx="8" fill="#60e6b5"/><text x="31" y="32">23</text></g>
+  <g transform="translate(843 197)"><rect width="62" height="49" rx="8" fill="#ffc477"/><text x="31" y="32">24</text></g>
+ </g>
+ <g font-size="19" font-weight="bold">
+  <text x="40" y="290" fill="#97bfff">9 caught before</text>
+  <text x="327" y="290" fill="#60e6b5">3 caught at 1000</text>
+  <text x="620" y="290" fill="#ffc477">12 still undetected</text>
+ </g>
+ <text x="40" y="324" fill="#c0cfe5" font-size="17">Next decision  ·  Should the discount accept fractional subtotals such as 999.50?</text>
+</svg>

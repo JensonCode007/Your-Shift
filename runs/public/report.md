@@ -1,5 +1,7 @@
 # Morning report · The customer at 1000
 
+![The existing tests caught nine faults. The new test also caught faults 01, 12 and 23. Twelve remain undetected.](../../docs/morning-report.svg)
+
 **One regression test is ready for human review.** Both existing examples passed while a customer spending exactly 1000 lost the discount. The new test catches that mistake.
 
 | Shift live-QivHcQ | Result |
